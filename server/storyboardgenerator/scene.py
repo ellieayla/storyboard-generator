@@ -1,28 +1,21 @@
+
+
 import attr
 import itertools
 
 
+
 @attr.s
-class Entity(object):
+class LineOfEntity(object):
     name = attr.ib()
+    parenthetical = attr.ib(default="")
 
 
 @attr.s
-class Actor(Entity):
-    """An actor can talk, and has a starting location"""
-    body = attr.ib()
-    starting_location = attr.ib()
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.current_location = self.starting_location
-
-
-@attr.s
-class LineOfAction(Entity):
+class LineOfAction(LineOfEntity):
     """An actor can talk, and has a location"""
     target = attr.ib(default=None)
     speech = attr.ib(default="")
-    parenthetical = attr.ib(default=[])
     def __init__(self, target, **kwargs):
         if target == "":
             target = None
@@ -30,67 +23,68 @@ class LineOfAction(Entity):
 
 
 @attr.s
-class LineOfLocation(Entity):
+class LineOfLocation(LineOfEntity):
     """A location, has a name"""
-    parenthetical = attr.ib(default=[])
+    properties = attr.ib(default=[])
 
-class Scene(object):
+@attr.s
+class ConceptualEntity(object):
+    name = attr.ib()
+    properties = attr.ib(default=[])
+
+
+@attr.s
+class Actor(ConceptualEntity):
+    """An actor can talk, and has a starting location"""
+    starting_location = attr.ib(default=None)
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.current_location = self.starting_location
+
+
+def lines_to_Scene(lines):
     """
-    Conceptual model for a scene, including a short-list of the Locations and Actors participating.
+    Iterate over all input lines, and construct:
+     * a list of all Actors and Locations in comic strip, with their Initial States
+     * a list of all ChangeEvents that occur in the comic strip, citing their Actors and Locations
     """
-    @property
-    def actor_names(self):
-        return set(self.actors.keys())
+    actors = {}
+    locations = {}
+    actions = []
 
-    @property
-    def location_names(self):
-        return set(self.locations.keys())
+    first_seen_location = None
 
-    def __init__(self, entities):
-        self.actors = {}
-        self.locations = {}
-        self.actions = []
+    for e in lines:
+        if type(e) == LineOfLocation:
+            if e.name not in locations:
+                locations[e.name] = e
+            if first_seen_location is None:
+                first_seen_location = locations[e.name]
 
-        first_seen_location = None
+    most_recently_seen_location = first_seen_location
 
-        for e in entities:
-            if type(e) == LineOfLocation:
-                if e.name not in self.locations:
-                    self.locations[e.name] = e
-                if first_seen_location is None:
-                    first_seen_location = self.locations[e.name]
+    for e in lines:
+        if type(e) == LineOfLocation:
+            most_recently_seen_location = e
+        elif type(e) == LineOfAction:
+            actorname = e.name
+            if actorname not in actors:
+                actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location)
 
-        most_recently_seen_location = first_seen_location
+    # Render speech objects with real object references
+    for e in lines:
+        if type(e) == LineOfAction:
+            actorname = e.name
+            parentheticals = [s.strip().lower() for s in e.parenthetical[1:-1].split(",")] if e.parenthetical else []
+            actions.append(LineOfAction(
+                name = actors[actorname],
+                target = actors.get(e.target),
+                parenthetical = parentheticals,
+                speech = e.speech.strip()
+            ))
 
-        for e in entities:
-            if type(e) == LineOfLocation:
-                most_recently_seen_location = e
-            elif type(e) == LineOfAction:
-                actorname = e.name
-                if actorname not in self.actors:
-                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location, body=None)
-
-        # Render speech objects with real object references
-        for e in entities:
-            if type(e) == LineOfAction:
-                actorname = e.name
-                parentheticals = [s.strip().lower() for s in e.parenthetical[1:-1].split(",")] if e.parenthetical else []
-                self.actions.append(LineOfAction(
-                    name = self.actors[actorname],
-                    target = self.actors.get(e.target),
-                    parenthetical = parentheticals,
-                    speech = e.speech.strip()
-                ))
-
-    def __repr__(self):
-        return "{cls}(actors={x.actor_names!r}, locations={x.location_names!r})".format(cls=self.__class__.__name__, x=self)
-
-    def as_panels(self):
-        for action in self.actions:
-
-            # yield action
-            if action.speech:
-                yield text_fits_in_one_panel(action.speech)
+    return actions
 
 
 MAX_TEXT_LENGTH_IN_PANEL = len("Must be a virtual infrastructure issue. Let me route this to the virtualization team.")

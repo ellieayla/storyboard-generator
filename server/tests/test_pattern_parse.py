@@ -1,6 +1,6 @@
 
 from storyboardgenerator.parser import parse, ParseError, to_objects
-from storyboardgenerator.scene import Scene
+from storyboardgenerator.scene import lines_to_Scene
 
 
 STORY = """
@@ -54,14 +54,6 @@ def test_story_txt():
 def test_story_txt_to_Scene():
     story = list(parse(STORY))
 
-    scene = Scene(story)
+    scene = lines_to_Scene(story)
     assert 'Jamie' in str(scene)
 
-
-def test_Scene_as_panels():
-    story = list(parse(STORY))
-
-    scene = Scene(story)
-
-    for panel in scene.as_panels():
-        print(panel)
