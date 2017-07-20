@@ -6,23 +6,15 @@ export enum Position {
   LEFT, RIGHT, CENTER
 }
 
-export abstract class PanelElement {
+export class Layer {
   url: string;
-}
-
-export class TextActor extends PanelElement {
-  text: string;
-}
-
-export class Actor extends PanelElement {
-  position: Position;
+  position?: Position;
   type?: string;
-  children?: Actor[];
+  children?: Layer[];
 }
 
 export class Panel {
-  background?: PanelElement;
-  actors?: Actor[];
+  layer: Layer;
   caption?: string;
 }
 
@@ -45,32 +37,61 @@ export class StoryboardApi {
     return Promise.resolve({
       title: 'The Power of Love',
       panels: [{
-        background: {
-          url: '/assets/ComputerScreenFront.png'
+        layer: {
+          url: '/assets/ComputerScreenFront.png',
+          children: [{
+            url: '/assets/Bodies/Green Body.png',
+            position: Position.RIGHT,
+            children: [{
+              url: '/assets/Heads/Bronze Head.png',
+            }, {
+              url: '/assets/Faces/Confused Face.png',
+            }, {
+              url: '/assets/Accessories/Mustache 2.png',
+            }, {
+              url: '/assets/Accessories/Glasses.png',
+            }, {
+              url: '/assets/Arms/Whatever Arms.png',
+            }]
+          }]
         },
-        actors: [{
-          url: '/assets/MarkScratchingHead.png',
-          position: Position.LEFT
-        }],
+        caption: 'test'
+      }, {
+        layer: {
+          url: '/assets/ComputerScreenFront.png',
+          children: [{
+            url: '/assets/Bodies/Violet Body.png',
+            position: Position.LEFT,
+            children: [{
+              url: '/assets/Heads/Pale Head.png',
+            }, {
+              url: '/assets/Faces/Sad Face.png',
+            }, {
+              url: '/assets/Accessories/Yellow Bow.png',
+            }, {
+              url: '/assets/Arms/Talking Arms.png',
+            }]
+          }]
+        },
         caption: 'Mark is very confused'
       }, {
-        background: {
-          url: '/assets/ComputerScreenFront.png'
+        layer: {
+          url: '/assets/ComputerScreenFront.png',
+          children: [{
+            url: '/assets/Bodies/Orange Body.png',
+            position: Position.CENTER,
+            children: [{
+              url: '/assets/Heads/Medium Head.png',
+            }, {
+              url: '/assets/Faces/Happy Face.png',
+            }, {
+              url: '/assets/Arms/Raised Arms.png',
+            }, {
+              url: '/assets/Accessories/Blue Tie.png',
+            }]
+          }]
         },
-        actors: [{
-          url: '/assets/SarahNeutral.png',
-          position: Position.RIGHT
-        }],
-        caption: 'Sarah is happy!'
-      }, {
-        background: {
-          url: '/assets/ComputerScreenFront.png'
-        },
-        actors: [{
-          url: '/assets/EthanBack.png',
-          position: Position.CENTER
-        }],
-        caption: 'Ethan is actually doing work...'
+        caption: 'Peter is Happy!'
       }]
     });
   }

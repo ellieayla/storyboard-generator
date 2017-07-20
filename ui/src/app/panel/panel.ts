@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { StoryboardApi, Panel, Actor, Position } from '../api/storyboard.api';
+import { StoryboardApi, Panel, Actor, Position, Layer } from '../api/storyboard.api';
 
 interface Offset {
   x: number;
@@ -17,16 +17,21 @@ interface RenderDetails {
   dimensions: Dimensions;
 }
 
+// Offset / Dimension Constants
+const DEFAULT_OFFSET: Offset = { x: 0, y: 0 };
 const BACKGROUND_OFFSET: Offset = { x: 0, y: 0 };
 const BACKGROUND_DIMESIONS: Dimensions = { width: 600, height: 400 };
 
-const ACTOR_OFFSET: Offset = { x: 0, y: 0 };
-const ACTOR_DIMESIONS: Dimensions = { width: 300, height: 448 };
-
+// Mapping of positions to offsets
 const offsets: Map<Position, Offset> = new Map<Position, Offset>();
 offsets.set(Position.LEFT, { x: 0, y: 0 });
-offsets.set(Position.CENTER, { x: 200, y: 0 });
-offsets.set(Position.RIGHT, { x: 400, y: 0 });
+offsets.set(Position.CENTER, { x: 150, y: 0 });
+offsets.set(Position.RIGHT, { x: 310, y: 0 });
+
+/** flatMap implementation */
+const flatMap = function(array, callback) {
+  return [].concat.apply([], array.map(callback));
+};
 
 /**
  * Root level component for the Alerts page.
@@ -49,32 +54,59 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     }
   }
 
-  /** Recalculate any necessary panel properies */
-  private render() {
+  public ngAfterViewInit() {
+    this.context = (<HTMLCanvasElement>this.canvas.nativeElement).getContext('2d');
+    this.render();
+  }
+
+  /**
+   * Render the current panel into the canvas
+   */
+  private render(parentOffset: Offset = DEFAULT_OFFSET) {
     if (!this.panel || !this.context) {
       return;
     }
 
-    // Do the initial render of each individual layers
-    const layerPromises = [];
-    layerPromises.push(this.loadLayer(this.panel.background.url, BACKGROUND_OFFSET, BACKGROUND_DIMESIONS));
-    layerPromises.push(... this.panel.actors.map(a => this.loadLayer(a.url, offsets.get(a.position), ACTOR_DIMESIONS)));
+    // Prepare the layers for rendering, starting with the root layer
+    const layerPromises: Promise<RenderDetails>[] = this.prepareLayer(this.panel.layer);
 
     // Render all the layers to the canvas
     Promise.all(layerPromises)
       .then(layers => {
         layers.forEach((layer: RenderDetails) => {
-          console.log('render:', layer);
           this.context.drawImage(layer.image, layer.offset.x, layer.offset.y, layer.dimensions.width, layer.dimensions.height);
         });
       });
   }
 
-  public ngAfterViewInit() {
-    console.log('after');
-    this.context = (<HTMLCanvasElement>this.canvas.nativeElement).getContext('2d');
-    console.log('context', this.context);
-    this.render();
+  /**
+   * Recursvily load the given layer. Returns a list of promises that will resolve once the images are loaded.
+   */
+  private prepareLayer(layer: Layer, parentOffset: Offset = DEFAULT_OFFSET): Promise<RenderDetails>[] {
+    // Do the initial render of each individual layers
+    const layerPromises = [];
+
+    // Compute the offsets for the current layer based on the parents offsets and the current layers offets
+    const currentLayerOffset = layer.position ? offsets.get(layer.position) : DEFAULT_OFFSET;
+    const computedOffset = {
+      x: parentOffset.x + currentLayerOffset.x,
+      y: parentOffset.y + currentLayerOffset.y
+    };
+
+    // Load the current layer
+    layerPromises.push(this.loadLayer(layer.url, computedOffset));
+
+    // If the layer has children, recursively load those layers with the currentLayer's offset as the parent
+    if (layer.children) {
+      layerPromises.push(
+        ... flatMap(layer.children, childLayer => {
+          const layerResults = this.prepareLayer(childLayer, computedOffset);
+          return layerResults;
+        })
+      );
+    }
+
+    return layerPromises;
   }
 
   /**
@@ -87,13 +119,24 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     return new Promise((resolve, reject) => {
       const image = new Image();
       image.onload = () => {
-        console.log('loaded:', url);
+
+        // compute dimensions from loaded image
+        dimensions = dimensions || { width: image.width, height: image.height };
+
+        // TODO: HACK FOR BACKGROUND IMAGES
+        if (dimensions.width === 1200) {
+          dimensions = BACKGROUND_DIMESIONS;
+        }
+
+        // Image loaded and ready to be rendered, resolve the promise
         resolve({
           image,
           offset: offset || { x: 0, y: 0 },
-          dimensions: dimensions || { width: 100, height: 100 }
+          dimensions
         });
       };
+
+      // Initiate the load
       image.src = url;
     });
   }
