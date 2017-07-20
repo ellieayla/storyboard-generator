@@ -50,7 +50,7 @@ export class StoryboardApi {
         },
         actors: [{
           url: '/assets/MarkScratchingHead.png',
-          position: Position.CENTER
+          position: Position.LEFT
         }],
         caption: 'Mark is very confused'
       }, {
@@ -59,9 +59,18 @@ export class StoryboardApi {
         },
         actors: [{
           url: '/assets/SarahNeutral.png',
-          position: Position.CENTER
+          position: Position.RIGHT
         }],
         caption: 'Sarah is happy!'
+      }, {
+        background: {
+          url: '/assets/ComputerScreenFront.png'
+        },
+        actors: [{
+          url: '/assets/EthanBack.png',
+          position: Position.CENTER
+        }],
+        caption: 'Ethan is actually doing work...'
       }]
     });
   }

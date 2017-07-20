@@ -1,6 +1,4 @@
 <div *ngIf="panel" class="panel">
-  <svg>
-    <image *ngFor="let image of images" [attr.xlink:href]="image" x="0" y="0" />
-  </svg>
+  <canvas #canvas width="600" height="400"></canvas>
   <div class="caption">{{panel.caption}}</div>
 </div>
