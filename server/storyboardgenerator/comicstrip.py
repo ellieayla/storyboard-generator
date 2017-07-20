@@ -10,6 +10,8 @@ class Entity(UserList):
     """Each entity takes up space inside a panel."""
     _cost = 0
     _capacity = {}
+    name = ""
+    props = []
 
     def __init__(self, cost=None, capacity=None, **kwargs):
         super().__init__(**kwargs)
