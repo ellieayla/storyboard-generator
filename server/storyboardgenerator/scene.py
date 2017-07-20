@@ -153,7 +153,10 @@ class SceneMachine(object):
 
                 # Are they talking? Include their words
                 if e.speech:
-                    new_speaker.append(Words(value=e.speech))
+                    words = Words(value=e.speech)
+                    if not e.target:
+                        words._kind = "thought"
+                    new_speaker.append(words)
 
                 try:
                     current_panel.append(new_speaker)
