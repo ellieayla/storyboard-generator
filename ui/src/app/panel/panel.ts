@@ -59,6 +59,11 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     this.render();
   }
 
+  private renderSpeech(text: string) {
+    // TODO: render the text
+    console.log('renderSpeach:', text);
+  }
+
   /**
    * Render the current panel into the canvas
    */
@@ -77,6 +82,9 @@ export class PanelComponent implements OnChanges, AfterViewInit {
           this.context.drawImage(layer.image, layer.offset.x, layer.offset.y, layer.dimensions.width, layer.dimensions.height);
         });
       });
+
+    // TODO: this should be done inside the rendering above
+    this.renderSpeech('hello world!');
   }
 
   /**
