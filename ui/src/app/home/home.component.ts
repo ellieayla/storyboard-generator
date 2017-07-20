@@ -27,11 +27,10 @@ export class HomeComponent implements OnDestroy {
     private activeRoute: ActivatedRoute,
     private cd: ChangeDetectorRef
   ) {
-
     // Load the query params and update the story if it's been passed in
     this.paramsSubscription = this.activeRoute.queryParams.subscribe(params => {
       if (params.story) {
-        this._story = params.story;
+        this.story = params.story;
       }
     });
   }
