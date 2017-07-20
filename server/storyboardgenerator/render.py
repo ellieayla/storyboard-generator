@@ -1,39 +1,55 @@
 import json
+import os
+import os.path
 from storyboardgenerator.comicstrip import ComicStrip, Panel, RenderedActor
 
-actorAttributeTypesDirectories = ['Arms', 'Bodies', 'Accessories', 'Faces', 'Heads']
+#actorAttributeTypesDirectories = ['Arms', 'Bodies', 'Accessories', 'Faces', 'Heads']
 
 # map of string characteristics -> list of assets
-actorAttributes = {};
 
-def init():
-    # load the metadata for each attribute-type
-    for typeDirectory in actorAttributeTypesDirectories:
-        with open('../assets/{0}/metadata.json'.format(typeDirectory)) as json_data:
-            # load the json file into a dictionary
-            d = json.load(json_data)
+ASSET_DIRECTORY = os.path.join(os.path.dirname(__file__), "../../assets/")
 
-            # get the list of assets
-            assets = d['files']
+def metadata_types(directory=ASSET_DIRECTORY):
+    for root, dirs, files in os.walk(directory):
+        if 'metadata.json' in files:
+            yield os.path.basename(root)
 
-            for asset in assets:
-                # loop over the characteristics of the asset
-                for characteristic in asset['characteristics']:
-                    # make sure the characteristic exists in the attribute map
-                    if characteristic not in actorAttributes:
-                        actorAttributes[characteristic] = []
+actorAttributeTypesDirectories = list(metadata_types())
 
-                    # get the asset information
-                    url = '/assets/{0}/{1}'.format(typeDirectory, asset['url'])
-                    assetType = asset['type']
 
-                    # add the asset to the characteristic map
-                    actorAttributes[characteristic].append(
-                        dict([('url', url), ('type', assetType)])
-                    )
+def load_metadata(directory=ASSET_DIRECTORY, serve_at="/assets/"):
+    actorAttributes = {}
+
+    for root, dirs, files in os.walk(directory):
+        if 'metadata.json' in files:
+            typeDirectory = os.path.basename(root)
+            with open(os.path.join(root, 'metadata.json')) as json_data:
+                d = json.load(json_data)
+
+                # get the list of assets
+                assets = d['files']
+
+                for asset in assets:
+                    # loop over the characteristics of the asset
+                    for characteristic in asset['characteristics']:
+                        # make sure the characteristic exists in the attribute map
+                        if characteristic not in actorAttributes:
+                            actorAttributes[characteristic] = []
+
+                        # get the asset information
+                        url = '/assets/{0}/{1}'.format(typeDirectory, asset['url'])
+                        assetType = asset['type']
+
+                        # add the asset to the characteristic map
+                        actorAttributes[characteristic].append(
+                            dict([('url', url), ('type', assetType)])
+                        )
 
     print('--- Imported Attributes ---')
-    #print(actorAttributes)
+    return actorAttributes
+
+
+actorAttributes = load_metadata()
 
 
 def getCharacteristic(characteristic, type=None):
