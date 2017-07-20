@@ -1,6 +1,6 @@
 
 from storyboardgenerator.parser import parse, ParseError, to_objects
-from storyboardgenerator.scene import lines_to_Scene
+from storyboardgenerator.scene import SceneMachine
 
 
 STORY = """
@@ -54,6 +54,5 @@ def test_story_txt():
 def test_story_txt_to_Scene():
     story = list(parse(STORY))
 
-    scene = lines_to_Scene(story)
+    scene = SceneMachine(story).to_ComicStrip()
     assert 'Jamie' in str(scene)
-

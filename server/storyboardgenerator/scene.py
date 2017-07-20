@@ -2,7 +2,7 @@
 
 import attr
 import itertools
-
+from .comicstrip import ComicStrip, Panel, RenderedActor, Words
 
 
 @attr.s
@@ -27,6 +27,8 @@ class LineOfLocation(LineOfEntity):
     """A location, has a name"""
     properties = attr.ib(default=[])
 
+
+# A ConceptualEntity is a mutable bag of properties. Actors have Locations.
 @attr.s
 class ConceptualEntity(object):
     name = attr.ib()
@@ -43,48 +45,98 @@ class Actor(ConceptualEntity):
         self.current_location = self.starting_location
 
 
-def lines_to_Scene(lines):
+@attr.s
+class Location(ConceptualEntity):
+    """A Location has no special attributes"""
+
+
+def parse_paranthetical(paran):
     """
-    Iterate over all input lines, and construct:
-     * a list of all Actors and Locations in comic strip, with their Initial States
-     * a list of all ChangeEvents that occur in the comic strip, citing their Actors and Locations
+    :param: A paranthetical-string is a comma-delimited list of barewords: (foo,bar)
+    :return: A list of barewords
     """
-    actors = {}
-    locations = {}
-    actions = []
+    if paran is None:
+        return []
+    return [s.strip().lower() for s in paran[1:-1].split(",")]
 
-    first_seen_location = None
 
-    for e in lines:
-        if type(e) == LineOfLocation:
-            if e.name not in locations:
-                locations[e.name] = e
-            if first_seen_location is None:
-                first_seen_location = locations[e.name]
+class SceneMachine(object):
+    def __init__(self, lines):
+        self.actors = {}  # keyed by actor name
+        self.locations = {}
+        self.lines = lines
 
-    most_recently_seen_location = first_seen_location
+        first_seen_location = None
 
-    for e in lines:
-        if type(e) == LineOfLocation:
-            most_recently_seen_location = e
-        elif type(e) == LineOfAction:
-            actorname = e.name
-            if actorname not in actors:
-                actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location)
+        # Locations
+        for e in self.lines:
+            if type(e) == LineOfLocation:
+                if e.name not in self.locations:
+                    self.locations[e.name] = e
+                if first_seen_location is None:
+                    first_seen_location = self.locations[e.name]
 
-    # Render speech objects with real object references
-    for e in lines:
-        if type(e) == LineOfAction:
-            actorname = e.name
-            parentheticals = [s.strip().lower() for s in e.parenthetical[1:-1].split(",")] if e.parenthetical else []
-            actions.append(LineOfAction(
-                name = actors[actorname],
-                target = actors.get(e.target),
-                parenthetical = parentheticals,
-                speech = e.speech.strip()
-            ))
+        # Left Side actors
+        most_recently_seen_location = first_seen_location
+        for e in self.lines:
+            if type(e) == LineOfLocation:
+                most_recently_seen_location = e
+            elif type(e) == LineOfAction:
+                actorname = e.name
+                if actorname not in self.actors:
+                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location, properties=e.parenthetical)
 
-    return actions
+        # Right Side actors that have been mentioned, but never given properties
+        most_recently_seen_location = first_seen_location
+        for e in self.lines:
+            if type(e) == LineOfLocation:
+                most_recently_seen_location = e
+            elif type(e) == LineOfAction:
+                actorname = e.target
+                if actorname and actorname not in self.actors:
+                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location)
+
+    def to_ComicStrip(self):
+        """
+        Iterate over all input lines, and construct:
+         * a list of all Actors and Locations in comic strip, with their Initial States
+         * a list of all ChangeEvents that occur in the comic strip, citing their Actors and Locations
+
+        Emit:
+         * a comicstrip.ComicStrip tree, with discrete objects
+        """
+
+        comicstrip = ComicStrip()
+
+        current_panel = Panel()
+
+        actions = []
+        # Render speech objects with real object references
+
+        # Iterate over every line of input, and accumulate changes
+        for e in self.lines:
+
+            # The Location changed. We need a new panel. Seal off this one, and start a new one
+            if type(e) == LineOfLocation:
+                comicstrip.append(current_panel)
+                current_panel = Panel()
+                continue
+
+            # An Action is happening. We need
+
+            if type(e) == LineOfAction:
+                actorname = e.name
+                parentheticals = parse_paranthetical(e.parenthetical)
+                actions.append(LineOfAction(
+                    name = self.actors[actorname],
+                    target = self.actors.get(e.target),
+                    parenthetical = parentheticals,
+                    speech = e.speech.strip()
+                ))
+
+        comicstrip.append(current_panel)
+
+        return comicstrip
 
 
 MAX_TEXT_LENGTH_IN_PANEL = len("Must be a virtual infrastructure issue. Let me route this to the virtualization team.")
