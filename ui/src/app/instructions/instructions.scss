@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+}
+
+textarea {
+  background-color: #fafafa;
+  flex: 1;
+  overflow-y: visible;
+  padding: 24px;
+  resize: none;
+
+  &:focus {
+    outline: none;
+    box-shadow:none;
+  }
+}

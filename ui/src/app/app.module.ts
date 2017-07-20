@@ -4,6 +4,7 @@ import { NgModule } from '@angular/core';
 import { ClarityModule } from 'clarity-angular';
 import { AppComponent } from './app.component';
 import { WriterComponent } from './writer/writer';
+import { InstructionsComponent } from './instructions/instructions';
 import { StoryboardComponent } from './storyboard/storyboard';
 import { PanelComponent } from './panel/panel';
 import { StoryboardApi } from './api/storyboard.api';
@@ -12,6 +13,7 @@ import { StoryboardApi } from './api/storyboard.api';
   declarations: [
     AppComponent,
     WriterComponent,
+    InstructionsComponent,
     StoryboardComponent,
     PanelComponent
   ],
