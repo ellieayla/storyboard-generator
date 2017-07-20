@@ -2,7 +2,7 @@ from .scene import Actor, Entity, Location, Speech
 
 import re
 
-SCENE_PATTERN = re.compile(r"([A-Z0-9 ]+)$")
+SCENE_PATTERN = re.compile(r"([A-Z0-9 ]+)\s*:?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*$")
 ACTOR_PATTERN = re.compile(r"(?P<name>\w+)(\s*->\s*(?P<target>))?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*(?P<speech>.*)?$")
 
 # name=m.groups()['firstactor'], target=m.groups()['secondactor']

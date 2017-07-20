@@ -1,6 +1,5 @@
 /env/
 /.idea/
-.idea
-
+.idea/
+.cache/
 *.egg-info/
-
