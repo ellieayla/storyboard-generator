@@ -1,9 +1,12 @@
 import pytest
 
-from storyboardgenerator.parser import parse, ParseError, to_objects, SCENE_PATTERN, ACTOR_PATTERN
+from storyboardgenerator.parser import parse, ParseError, to_objects, SCENE_PATTERN, ACTOR_PATTERN, TITLE_PATTERN
 from storyboardgenerator.scene import SceneMachine, parse_paranthetical
 
 STORY = """
+# Title
+
+// comments
 
 ROOM 1 (computer)
 Jamie: (blue shirt)
@@ -77,8 +80,15 @@ def test_action_pattern(victim, name, properties, words):
 
     assert properties == props
 
+@pytest.mark.parametrize("victim,name", [
+    ("# Title", "Title"),
+])
+def test_title_pattern(victim, name):
+    m = TITLE_PATTERN.match(victim)
 
+    g = m.groupdict()
 
+    assert name == g['name']
 
 
 def test_story_txt():
@@ -89,7 +99,7 @@ def test_story_txt():
         print(str(pe))
         raise
 
-    assert len(story) == 24
+    assert len(story) == 25
     print(story)
 
 def test_story_txt_to_Scene():
@@ -102,3 +112,5 @@ def test_story_txt_to_Scene():
 
     print(str(scene))
     assert 'Jamie' in str(scene)
+
+    assert scene.title == "Title"

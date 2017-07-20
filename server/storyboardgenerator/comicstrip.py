@@ -79,7 +79,7 @@ class Words(Entity):
 
 class ComicStrip(Entity):
     """A comic strip consists of a Sequence of Panels, and a collection of previously-used assets."""
-
+    title = None
 
 class Panel(Entity):
     """

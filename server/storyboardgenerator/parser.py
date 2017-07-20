@@ -1,10 +1,14 @@
-from .scene import LineOfLocation, LineOfAction
+from .scene import LineOfLocation, LineOfAction, LineOfTitle
 
 import re
 
 SCENE_PATTERN = re.compile(r"(?P<name>[A-Z0-9 ]+)\b\s*(:?\s*(?P<parenthetical>\(.*\))?)?\s*$")
 
 ACTOR_PATTERN = re.compile(r"(?P<name>\w+)(\s*->\s*(?P<target>\w+))?\s*(:\s*(?P<parenthetical>\(.*\))?\s*(?P<speech>.*))?$")
+
+COMMENT_PATTERN = re.compile(r"//.*")
+
+TITLE_PATTERN = re.compile(r"#\s*(?P<name>.*)$")
 
 # name=m.groups()['firstactor'], target=m.groups()['secondactor']
 
@@ -25,6 +29,15 @@ def parse(string):
         line = line.strip()
 
         if line == "":
+            continue
+
+        m = COMMENT_PATTERN.match(line)
+        if m:
+            continue  # ignore comment lines
+
+        m = TITLE_PATTERN.match(line)
+        if m:
+            yield LineOfTitle(**m.groupdict())
             continue
 
         m = SCENE_PATTERN.match(line)

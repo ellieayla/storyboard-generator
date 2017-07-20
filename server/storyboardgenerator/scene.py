@@ -21,6 +21,8 @@ class LineOfAction(LineOfEntity):
             target = None
         super().__init__(target=target, **kwargs)
 
+class LineOfTitle(LineOfEntity):
+    """Title of the strip"""
 
 @attr.s
 class LineOfLocation(LineOfEntity):
@@ -119,6 +121,9 @@ class SceneMachine(object):
         # Iterate over every line of input, and accumulate changes
         for e in self.lines:
             new_prop_bag = parse_paranthetical(e.parenthetical)
+
+            if type(e) == LineOfTitle:
+                comicstrip.title = e.name
 
             # The Location changed. We need a new panel. Seal off this one, and start a new one.
             if type(e) == LineOfLocation:
