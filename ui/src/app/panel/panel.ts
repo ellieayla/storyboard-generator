@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
-import { StoryboardApi, Panel, Actor, Position, Layer } from '../api/storyboard.api';
+import { StoryboardApi, Panel, Position, Layer } from '../api/storyboard.api';
 
 interface Offset {
   x: number;
