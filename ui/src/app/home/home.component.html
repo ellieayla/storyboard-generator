@@ -1,3 +1,5 @@
 <app-storyboard [storyboard]="storyboard"></app-storyboard>
-<app-writer (storyChange)="story = $event"></app-writer>
-<app-instructions (instructionsChanged)="instructions = $event"></app-instructions>
+<div class="editor">
+  <app-writer (storyChanged)="story = $event"></app-writer>
+  <app-instructions (instructionsChanged)="instructions = $event"></app-instructions>
+</div>

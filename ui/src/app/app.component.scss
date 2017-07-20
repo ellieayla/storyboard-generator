@@ -1,21 +1,5 @@
-app-storyboard {
-  flex: 0 0 240px;
-}
-
 .content-area {
   background-color: #f2f2f2;
   display: flex;
-  flex-direction: row;
-}
-
-app-writer {
-  flex: 2;
-  margin-right: 12px;
-}
-
-app-instructions {
-  //display: flex;
-  flex: 1;
-  //flex-direction: column;
-  margin-left: 12px;
+  flex-direction: column;
 }
