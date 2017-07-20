@@ -1,23 +1,30 @@
 :host {
+  background-color: #f2f2f2;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  overflow-x: auto;
+  padding: 24px 24px 0;
   width: 100%;
 }
 
-.panels {
-    background-color: #fff; //#F3F6FA;
-    display: flex;
-    flex: 1;
-    flex-direction: row;
-    padding: 12px;
-}
-
 h1 {
+  background-color: white;
+  border-radius: 3px 3px 0 0;
   font-family: ShadowsIntoLight;
   font-size: 20px;
   font-weight: 600;
   line-height: 30px;
   margin-top: 0;
+  padding-left: 12px;
+}
+
+.panels {
+  background-color: #fff;
+  border-radius: 0 0 3px 3px;
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  padding: 0 12px 12px;
 }
 
 app-panel {
