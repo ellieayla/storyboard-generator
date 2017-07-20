@@ -3,3 +3,9 @@
 /** Clarity **/
 @import '../node_modules/clarity-ui/clarity-ui.min.css';
 @import '../node_modules/clarity-icons/clarity-icons.min.css';
+
+/** Font **/
+@font-face {
+  font-family: "ShadowsIntoLight";
+  src: url(./assets/ShadowsIntoLight.ttf) format("truetype");
+}

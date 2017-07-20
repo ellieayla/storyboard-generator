@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { StoryboardApi, Storyboard } from './api/storyboard.api';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,19 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'app';
+
+  public storyboard: Storyboard;
+
+  constructor(
+    private api: StoryboardApi
+  ) {
+    // TODO: Define input
+    const input = '';
+    this.api.render(input)
+      .then(storyboard => {
+        if (storyboard.panels.length > 0) {
+          this.storyboard = storyboard;
+        }
+      });
+  }
 }

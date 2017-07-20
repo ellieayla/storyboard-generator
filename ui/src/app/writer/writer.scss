@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+}
+
+textarea {
+  flex: 1;
+  border: none;
+  background-color: #fafafa;
+  resize: none;
+
+  &:focus {
+    outline: none;
+    box-shadow:none;
+  }
+}
+
+
