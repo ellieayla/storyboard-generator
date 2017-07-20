@@ -15,6 +15,7 @@ class Entity(UserList):
 
     def __init__(self, cost=None, capacity=None, **kwargs):
         super().__init__(**kwargs)
+        self.props = []
         if cost is not None:
             self._cost = cost
 
@@ -56,6 +57,8 @@ class Entity(UserList):
 class RenderedActor(Entity):
     """A person or other speaking object. Owns its own Words. Is NOT a global construct. References art."""
     _cost = 1
+
+
 
 
 class Words(Entity):

@@ -1,2 +1,174 @@
+import json
+from storyboardgenerator.comicstrip import ComicStrip, Panel, RenderedActor
+
+actorAttributeTypesDirectories = ['Arms', 'Bodies', 'Accessories', 'Faces', 'Heads']
+
+# map of string characteristics -> list of assets
+actorAttributes = {};
+
+def init():
+    # load the metadata for each attribute-type
+    for typeDirectory in actorAttributeTypesDirectories:
+        with open('../assets/{0}/metadata.json'.format(typeDirectory)) as json_data:
+            # load the json file into a dictionary
+            d = json.load(json_data)
+
+            # get the list of assets
+            assets = d['files']
+
+            for asset in assets:
+                # loop over the characteristics of the asset
+                for characteristic in asset['characteristics']:
+                    # make sure the characteristic exists in the attribute map
+                    if characteristic not in actorAttributes:
+                        actorAttributes[characteristic] = []
+
+                    # get the asset information
+                    url = '/assets/{0}/{1}'.format(typeDirectory, asset['url'])
+                    assetType = asset['type']
+
+                    # add the asset to the characteristic map
+                    actorAttributes[characteristic].append(
+                        dict([('url', url), ('type', assetType)])
+                    )
+
+    print('--- Imported Attributes ---')
+    #print(actorAttributes)
 
 
+def getCharacteristic(characteristic, type=None):
+    if characteristic not in actorAttributes:
+        return None
+
+    assets = actorAttributes[characteristic]
+
+    if type is not None:
+        assets = [asset for asset in assets if asset['type'] == type]
+
+    return assets
+
+
+def renderComicStrip(comic):
+    print('--- Render ---')
+    print(comic)
+
+    # define a response dictionary that will hold our final results
+    response = {}
+
+    # TODO: loop over comic and piece together the
+    response['title'] = comic.name
+    response['panels'] = []
+
+    for panel in comic.children(Panel):
+        response['panels'].append(renderPanel(panel))
+
+    # generate the json from the response
+    json_data = json.dumps(response)
+    print('--- Final Response ---')
+    print(json_data)
+    return json_data
+
+
+def renderPanel(panel):
+    response = {
+        "caption": panel.name,
+        "layer": {}
+    }
+
+    # Background / Location
+    response['layer']['url'] = '/assets/ComputerScreenFront.png'
+
+    # Actors
+    actors = []
+    for actor in panel.children(RenderedActor):
+        actors.append(renderActor(actor))
+    response['children'] = actors
+
+    return response
+
+
+def renderActor(actor):
+    print('actor', actor)
+
+    # Build a stock actor
+    actorBody = {
+        'body': getCharacteristic('default', 'body')[0],
+        'head': getCharacteristic('default', 'head')[0],
+        'face': getCharacteristic('default', 'face')[0],
+        'arms': getCharacteristic('default', 'arms')[0],
+        'accessories': []
+    }
+    print('stock actor:', actorBody)
+
+    # Mutate the stock actor based on 'props'
+    for prop in actor.props:
+        print('prop:', prop)
+        assets = getCharacteristic(prop)
+        print('assets:', assets)
+        if assets is not None:
+            # TODO: Better strategy for picking which asset to use for each type
+            for asset in assets:
+                t = asset['type']
+                if t == 'body':
+                    actorBody['body'] = asset
+                elif t == 'head':
+                    actorBody['head'] = asset
+                elif t == 'face':
+                    actorBody['face'] = asset
+                elif t == 'arms':
+                    actorBody['arms'] = asset
+                else:
+                    actorBody['accessories'].append(asset)
+
+    print('final actor:', actorBody);
+
+    # Convert the actor into asset model
+    response = {
+        'url': actorBody['body']['url']
+    }
+
+    # add the modeled body properties
+    children = []
+    children.extend([
+        { 'url': actorBody['head']['url'] },
+        { 'url': actorBody['face']['url'] },
+        { 'url': actorBody['arms']['url'] }
+    ])
+
+    # add the accessories
+    for accessory in actorBody['accessories']:
+        children.append({ 'url': accessory['url']})
+
+    response['children'] = children
+
+    # TODO: position information?
+
+    return response
+
+
+def main():
+    init()
+
+    comic = ComicStrip()
+    comic.name = 'My First Story'
+
+    panel = Panel()
+    panel.name = 'Is this thing on?'
+    comic.append(panel)
+
+    bob = RenderedActor()
+    bob.name = 'Bob'
+    bob.props.extend(['happy', 'serious'])
+    panel.append(bob)
+
+    alice = RenderedActor()
+    alice.name = 'Alice'
+    alice.props.extend(['sad', 'bow'])
+    panel.append(alice)
+
+
+    renderComicStrip(comic)
+
+
+if __name__ == "__main__":
+    main()

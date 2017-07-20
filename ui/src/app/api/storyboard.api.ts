@@ -34,65 +34,69 @@ export class StoryboardApi {
 
     // TODO: call api
 
-    return Promise.resolve({
-      title: 'The Power of Love',
-      panels: [{
-        layer: {
-          url: '/assets/ComputerScreenFront.png',
-          children: [{
-            url: '/assets/Bodies/Green Body.png',
-            position: Position.RIGHT,
-            children: [{
-              url: '/assets/Heads/Bronze Head.png',
-            }, {
-              url: '/assets/Faces/Confused Face.png',
-            }, {
-              url: '/assets/Accessories/Mustache 2.png',
-            }, {
-              url: '/assets/Accessories/Glasses.png',
-            }, {
-              url: '/assets/Arms/Whatever Arms.png',
-            }]
-          }]
-        },
-        caption: 'test'
-      }, {
-        layer: {
-          url: '/assets/ComputerScreenFront.png',
-          children: [{
-            url: '/assets/Bodies/Violet Body.png',
-            position: Position.LEFT,
-            children: [{
-              url: '/assets/Heads/Pale Head.png',
-            }, {
-              url: '/assets/Faces/Sad Face.png',
-            }, {
-              url: '/assets/Accessories/Yellow Bow.png',
-            }, {
-              url: '/assets/Arms/Talking Arms.png',
-            }]
-          }]
-        },
-        caption: 'Mark is very confused'
-      }, {
-        layer: {
-          url: '/assets/ComputerScreenFront.png',
-          children: [{
-            url: '/assets/Bodies/Orange Body.png',
-            position: Position.CENTER,
-            children: [{
-              url: '/assets/Heads/Medium Head.png',
-            }, {
-              url: '/assets/Faces/Happy Face.png',
-            }, {
-              url: '/assets/Arms/Raised Arms.png',
-            }, {
-              url: '/assets/Accessories/Blue Tie.png',
-            }]
-          }]
-        },
-        caption: 'Peter is Happy!'
-      }]
-    });
+    // tslint:disable-next-line
+    return Promise.resolve({"title": "My First Story", "panels": [{"caption": "Is this thing on?", "layer": {"url": "/assets/ComputerScreenFront.png"}, "children": [{"url": "/assets/Bodies/Green Body.png"}]}]});
+
+    // return Promise.resolve({
+    //   title: 'The Power of Love',
+    //   panels: [{
+    //     layer: {
+    //       url: '/assets/ComputerScreenFront.png',
+    //       children: [{
+    //         url: '/assets/Bodies/Green Body.png',
+    //         position: Position.RIGHT,
+    //         children: [{
+    //           url: '/assets/Heads/Bronze Head.png',
+    //         }, {
+    //           url: '/assets/Faces/Confused Face.png',
+    //         }, {
+    //           url: '/assets/Accessories/Mustache 2.png',
+    //         }, {
+    //           url: '/assets/Accessories/Glasses.png',
+    //         }, {
+    //           url: '/assets/Arms/Whatever Arms.png',
+    //         }]
+    //       }]
+    //     },
+    //     caption: 'test'
+    //   }, {
+    //     layer: {
+    //       url: '/assets/ComputerScreenFront.png',
+    //       children: [{
+    //         url: '/assets/Bodies/Violet Body.png',
+    //         position: Position.LEFT,
+    //         children: [{
+    //           url: '/assets/Heads/Pale Head.png',
+    //         }, {
+    //           url: '/assets/Faces/Sad Face.png',
+    //         }, {
+    //           url: '/assets/Accessories/Yellow Bow.png',
+    //         }, {
+    //           url: '/assets/Arms/Talking Arms.png',
+    //         }]
+    //       }]
+    //     },
+    //     caption: 'Mark is very confused'
+    //   }, {
+    //     layer: {
+    //       url: '/assets/ComputerScreenFront.png',
+    //       children: [{
+    //         url: '/assets/Bodies/Orange Body.png',
+    //         position: Position.CENTER,
+    //         children: [{
+    //           url: '/assets/Heads/Medium Head.png',
+    //         }, {
+    //           url: '/assets/Faces/Happy Face.png',
+    //         }, {
+    //           url: '/assets/Arms/Raised Arms.png',
+    //         }, {
+    //           url: '/assets/Accessories/Blue Tie.png',
+    //         }]
+    //       }]
+    //     },
+    //     caption: 'Peter is Happy!'
+    //   }]
+    // });
+
   }
 }
