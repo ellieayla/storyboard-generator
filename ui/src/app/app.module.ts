@@ -8,6 +8,10 @@ import { InstructionsComponent } from './instructions/instructions';
 import { StoryboardComponent } from './storyboard/storyboard';
 import { PanelComponent } from './panel/panel';
 import { StoryboardApi } from './api/storyboard.api';
+import { ROUTING } from "./app.routing";
+import { HomeComponent } from "./home/home.component";
+import { DocumentationComponent } from './documentation/documentation';
+
 
 @NgModule({
   declarations: [
@@ -15,12 +19,15 @@ import { StoryboardApi } from './api/storyboard.api';
     WriterComponent,
     InstructionsComponent,
     StoryboardComponent,
-    PanelComponent
+    PanelComponent,
+    HomeComponent,
+    DocumentationComponent
   ],
   imports: [
     BrowserModule,
     HttpModule,
-    ClarityModule.forRoot()
+    ClarityModule.forRoot(),
+    ROUTING
   ],
   providers: [
     StoryboardApi
