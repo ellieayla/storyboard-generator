@@ -2,7 +2,7 @@
 
 import attr
 import itertools
-from .comicstrip import ComicStrip, Panel, RenderedActor, Words
+from .comicstrip import ComicStrip, Panel, RenderedActor, Words, CostExceededError
 
 
 @attr.s
@@ -61,40 +61,42 @@ def parse_paranthetical(paran):
 
 
 class SceneMachine(object):
+    @property
+    def first_location(self):
+        for e in self.lines:
+            if type(e) == LineOfLocation:
+                return self.locations[e.name]
+
     def __init__(self, lines):
         self.actors = {}  # keyed by actor name
         self.locations = {}
         self.lines = lines
-
-        first_seen_location = None
 
         # Locations
         for e in self.lines:
             if type(e) == LineOfLocation:
                 if e.name not in self.locations:
                     self.locations[e.name] = e
-                if first_seen_location is None:
-                    first_seen_location = self.locations[e.name]
 
         # Left Side actors
-        most_recently_seen_location = first_seen_location
+        most_recently_seen_location = self.first_location
         for e in self.lines:
             if type(e) == LineOfLocation:
                 most_recently_seen_location = e
             elif type(e) == LineOfAction:
                 actorname = e.name
                 if actorname not in self.actors:
-                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location, properties=e.parenthetical)
+                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location, properties=parse_paranthetical(e.parenthetical))
 
         # Right Side actors that have been mentioned, but never given properties
-        most_recently_seen_location = first_seen_location
+        most_recently_seen_location = self.first_location
         for e in self.lines:
             if type(e) == LineOfLocation:
                 most_recently_seen_location = e
             elif type(e) == LineOfAction:
                 actorname = e.target
                 if actorname and actorname not in self.actors:
-                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location)
+                    self.actors[actorname] = Actor(name=actorname, starting_location=most_recently_seen_location, properties=['startmentioned'])
 
     def to_ComicStrip(self):
         """
@@ -109,30 +111,55 @@ class SceneMachine(object):
         comicstrip = ComicStrip()
 
         current_panel = Panel()
-
+        sticky_location = self.first_location
         actions = []
+
         # Render speech objects with real object references
 
         # Iterate over every line of input, and accumulate changes
         for e in self.lines:
+            new_prop_bag = parse_paranthetical(e.parenthetical)
 
-            # The Location changed. We need a new panel. Seal off this one, and start a new one
+            # The Location changed. We need a new panel. Seal off this one, and start a new one.
             if type(e) == LineOfLocation:
                 comicstrip.append(current_panel)
+
                 current_panel = Panel()
+                sticky_location = self.locations[e.name]
+                if new_prop_bag:
+                    sticky_location.properties = new_prop_bag.copy()
+                current_panel.props = sticky_location.properties.copy()
                 continue
 
-            # An Action is happening. We need
-
+            # An Action is happening. We need to add the speaker to this Panel.
             if type(e) == LineOfAction:
                 actorname = e.name
-                parentheticals = parse_paranthetical(e.parenthetical)
-                actions.append(LineOfAction(
-                    name = self.actors[actorname],
-                    target = self.actors.get(e.target),
-                    parenthetical = parentheticals,
-                    speech = e.speech.strip()
-                ))
+
+                changing_actor = self.actors[actorname]
+
+                if new_prop_bag:
+                    changing_actor.properties = new_prop_bag.copy()
+
+                new_speaker = RenderedActor()
+                new_speaker.name = actorname
+
+                print(changing_actor)
+                new_speaker.props = changing_actor.properties.copy()
+
+                # Are they talking? Include their words
+                if e.speech:
+                    new_speaker.append(Words(value=e.speech))
+
+                try:
+                    current_panel.append(new_speaker)
+                except CostExceededError:
+                    # We want out of space inside this panel. Make a new panel.
+                    comicstrip.append(current_panel)
+                    current_panel = Panel()
+                    current_panel.props = sticky_location.properties.copy()
+
+
+                # TODO Try to put the listener in this panel?
 
         comicstrip.append(current_panel)
 

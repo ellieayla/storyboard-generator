@@ -1,7 +1,7 @@
+import pytest
 
-from storyboardgenerator.parser import parse, ParseError, to_objects
-from storyboardgenerator.scene import SceneMachine
-
+from storyboardgenerator.parser import parse, ParseError, to_objects, SCENE_PATTERN, ACTOR_PATTERN
+from storyboardgenerator.scene import SceneMachine, parse_paranthetical
 
 STORY = """
 
@@ -39,6 +39,25 @@ Narrator: Jaime tells Ethan the issue  (renders outside)
 Narrator -> Jaime: Jaime is the application owner  (renders inside)
 """
 
+@pytest.mark.parametrize("victim,locationname,properties", [
+    ("ROOM", "ROOM", []),
+    ("ROOM 1 (computer)", "ROOM 1", ["computer"]),
+    ("ROOM 2", "ROOM 2", []),
+    ("ROOM 3: (stuff)", "ROOM 3", ["stuff"]),
+    ("ROOM 4: (stuff space)", "ROOM 4", ["stuff space"]),
+    ("ROOM 5: (stuff, morestuff)", "ROOM 5", ["stuff", "morestuff"]),
+])
+def test_scene_pattern(victim, locationname, properties):
+    m = SCENE_PATTERN.match(victim)
+
+    g = m.groupdict()
+
+    assert locationname == g['name']
+
+    props = parse_paranthetical(g['parenthetical'])
+    assert properties == props
+
+
 
 def test_story_txt():
     try:
@@ -49,10 +68,15 @@ def test_story_txt():
         raise
 
     assert len(story) == 24
-
+    print(story)
 
 def test_story_txt_to_Scene():
     story = list(parse(STORY))
 
     scene = SceneMachine(story).to_ComicStrip()
+
+    from pprint import pprint
+    pprint(scene)
+
+    print(str(scene))
     assert 'Jamie' in str(scene)

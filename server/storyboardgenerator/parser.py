@@ -2,7 +2,8 @@ from .scene import LineOfLocation, LineOfAction
 
 import re
 
-SCENE_PATTERN = re.compile(r"(?P<name>[A-Z0-9 ]+)\s*:?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*$")
+SCENE_PATTERN = re.compile(r"(?P<name>[A-Z0-9 ]+)\b\s*(:?\s*(?P<parenthetical>\(.*\))?)?\s*$")
+
 ACTOR_PATTERN = re.compile(r"(?P<name>\w+)(\s*->\s*(?P<target>))?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*(?P<speech>.*)?$")
 
 # name=m.groups()['firstactor'], target=m.groups()['secondactor']

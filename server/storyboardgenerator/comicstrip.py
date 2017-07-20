@@ -2,7 +2,7 @@ import attr
 from collections import UserList, Counter
 
 
-class CostExceeded(Exception):
+class CostExceededError(Exception):
     """Attempted to exceed the capacity of this entity with the cost of itself and its children."""
 
 
@@ -32,11 +32,11 @@ class Entity(UserList):
         return [c for c in self if isinstance(c, cls)]
 
     def __repr__(self):
-        return "{cls}(mycost={x._cost!r}, cost={x.cost!r}, c={a}, children={c})".format(cls=self.__class__.__name__, x=self, a=self.cost, c=len(self))
+        return "{cls}(name={x.name!r}, props={x.props}, children={c})".format(cls=self.__class__.__name__, x=self, c=super().__repr__())
 
     def append(self, item):
         """
-        If the cost would be exceeded, raise CostExceeded exception instead of appending.
+        If the cost would be exceeded, raise CostExceededError exception instead of appending.
         TODO: This function is not aware of Parents. If a child is added successfully, it could be modified to exceed later.
         """
 
@@ -47,9 +47,9 @@ class Entity(UserList):
             for concept in self._capacity:
                 if concept in proposed:
                     if self._capacity[concept] < proposed[concept]:
-                        raise CostExceeded(concept)
+                        raise CostExceededError(concept)
 
-            print("Compare:", proposed, self._capacity)
+            #print("Compare:", proposed, self._capacity)
         super().append(item)
 
 
@@ -61,12 +61,13 @@ class RenderedActor(Entity):
 class Words(Entity):
     _data = ""
 
-    def __init__(self, value="", **kwargs):
+    def __init__(self, value="", kind="speech", **kwargs):
         super().__init__(**kwargs)
         self._data = value
+        self._kind = kind
 
     def __repr__(self):
-        return self._data
+        return "{cls}(kind={x._kind!r}, value={x._data!r})".format(cls=self.__class__.__name__, x=self)
 
     @property
     def _cost(self):

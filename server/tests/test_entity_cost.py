@@ -1,5 +1,5 @@
 import pytest
-from storyboardgenerator.comicstrip import Entity, Panel, RenderedActor, CostExceeded, Words
+from storyboardgenerator.comicstrip import Entity, Panel, RenderedActor, CostExceededError, Words
 
 
 def test_single_cost():
@@ -50,7 +50,7 @@ def test_cost_exceeded():
 
     print(panel)
 
-    with pytest.raises(CostExceeded) as excinfo:
+    with pytest.raises(CostExceededError) as excinfo:
         e4 = RenderedActor()
         panel.append(e4)
 
@@ -69,7 +69,7 @@ def test_cost_exceeded_recursive():
     panel = Panel()
     actor = RenderedActor()
 
-    with pytest.raises(CostExceeded) as excinfo:
+    with pytest.raises(CostExceededError) as excinfo:
         actor.append(shortwords)
         actor.append(longwords)
         panel.append(actor)
