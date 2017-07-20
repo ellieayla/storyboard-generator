@@ -1,1 +1,25 @@
-<textarea [(value)]="guidance"></textarea>
+<!-- <textarea [(value)]="guidance"></textarea> -->
+
+<span>
+	<h1>Hello! Welcome to the Storyboard Generator</h1>
+	<p>Feel free to write your story as simply as you like. We've prepopulated some sample story code to get you started. 
+		<h3>Syntax structure:</h3><br>
+		<p>Specify the place ("SCENE") your story takes place, the characters acting in your story. Signify thought bubbles with ":" and talking to another character with "->". Use descriptive words in the parentheses to add more flavor to your character.<br>
+<pre>
+SCENE
+Character: (property)
+Character: thought text
+Character -> Character: (property,emotion) speech text
+</pre>
+		<p>For example, a story using this syntax might look like:<br>
+<pre>
+ROOM 1
+Jaime: (blue shirt)
+ROOM 2
+Ethan: (purple shirt)
+Jaime -> Ethan: (phone) It's ok to power off the VM.
+
+Ethan: That was easy  (thought bubble)
+Ethan -> Ethan:  What was I thinking?   (speech bubble)
+</pre>
+</span>

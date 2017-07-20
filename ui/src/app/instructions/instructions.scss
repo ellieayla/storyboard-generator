@@ -1,16 +1,8 @@
 :host {
   display: flex;
+  flex-direction: row;
 }
 
-textarea {
-  background-color: #fafafa;
-  flex: 1;
-  overflow-y: visible;
-  padding: 24px;
-  resize: none;
-
-  &:focus {
-    outline: none;
-    box-shadow:none;
-  }
+span {
+	flex: 2;
 }
