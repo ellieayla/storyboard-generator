@@ -12,7 +12,8 @@ interface Dimensions {
 }
 
 interface RenderDetails {
-  image: HTMLImageElement;
+  image?: HTMLImageElement;
+  text?: string;
   offset: Offset;
   dimensions: Dimensions;
 }
@@ -21,6 +22,8 @@ interface RenderDetails {
 const DEFAULT_OFFSET: Offset = { x: 0, y: 0 };
 const BACKGROUND_OFFSET: Offset = { x: 0, y: 0 };
 const BACKGROUND_DIMESIONS: Dimensions = { width: 600, height: 400 };
+
+const DEFAULT_TEXT_DIMENSIONS: Dimensions = { width: 300, height: 400 };
 
 // Mapping of positions to offsets
 const offsets: Map<Position, Offset> = new Map<Position, Offset>();
@@ -59,9 +62,9 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     this.render();
   }
 
-  private renderSpeech(text: string) {
+  private renderSpeech(text: string, offset: Offset = DEFAULT_OFFSET, dimensions?: Dimensions) {
     // TODO: render the text
-    console.log('renderSpeach:', text);
+    console.log('renderSpeach:', text, offset, dimensions);
   }
 
   /**
@@ -72,6 +75,8 @@ export class PanelComponent implements OnChanges, AfterViewInit {
       return;
     }
 
+    // console.log('render:', this.panel);
+
     // Prepare the layers for rendering, starting with the root layer
     const layerPromises: Promise<RenderDetails>[] = this.prepareLayer(this.panel.layer);
 
@@ -79,12 +84,19 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     Promise.all(layerPromises)
       .then(layers => {
         layers.forEach((layer: RenderDetails) => {
-          this.context.drawImage(layer.image, layer.offset.x, layer.offset.y, layer.dimensions.width, layer.dimensions.height);
+          // console.log('layer:', layer);
+          if (layer.image) {
+            this.context.drawImage(layer.image, layer.offset.x, layer.offset.y, layer.dimensions.width, layer.dimensions.height);
+          }
+
+          if (layer.text) {
+            this.renderSpeech(layer.text, layer.offset, layer.dimensions);
+          }
         });
       });
 
     // TODO: this should be done inside the rendering above
-    this.renderSpeech('hello world!');
+    // this.renderSpeech('hello world!');
   }
 
   /**
@@ -102,7 +114,17 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     };
 
     // Load the current layer
-    layerPromises.push(this.loadLayer(layer.url, computedOffset));
+    if (layer.url) {
+      layerPromises.push(this.loadLayer(layer.url, computedOffset));
+    }
+
+    if (layer.text) {
+      layerPromises.push(Promise.resolve({
+        text: layer.text,
+        offset: computedOffset,
+        dimensions: DEFAULT_TEXT_DIMENSIONS
+      }));
+    }
 
     // If the layer has children, recursively load those layers with the currentLayer's offset as the parent
     if (layer.children) {

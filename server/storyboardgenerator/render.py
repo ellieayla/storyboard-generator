@@ -1,7 +1,7 @@
 import json
 import os
 import os.path
-from storyboardgenerator.comicstrip import ComicStrip, Panel, RenderedActor
+from storyboardgenerator.comicstrip import ComicStrip, Panel, RenderedActor, Words
 
 #actorAttributeTypesDirectories = ['Arms', 'Bodies', 'Accessories', 'Faces', 'Heads']
 
@@ -155,15 +155,24 @@ def renderActor(actor):
     for accessory in actorBody['accessories']:
         children.append({ 'url': accessory['url']})
 
-    response['children'] = children
+    # TODO: Speech
+    words = actor.children(Words)
+    if words is not None:
+        for text in words:
+            children.append({
+                'text': text._data,
+                'type': text._kind
+            })
 
     # TODO: position information?
+
+    response['children'] = children
 
     return response
 
 
 def main():
-    init()
+    load_metadata()
 
     comic = ComicStrip()
     comic.name = 'My First Story'
@@ -176,6 +185,10 @@ def main():
     bob.name = 'Bob'
     bob.props.extend(['happy', 'serious'])
     panel.append(bob)
+
+    bobTalk = Words()
+    bobTalk._data = "hello world!"
+    bob.append(bobTalk)
 
     alice = RenderedActor()
     alice.name = 'Alice'
