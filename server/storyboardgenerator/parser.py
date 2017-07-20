@@ -4,7 +4,7 @@ import re
 
 SCENE_PATTERN = re.compile(r"(?P<name>[A-Z0-9 ]+)\b\s*(:?\s*(?P<parenthetical>\(.*\))?)?\s*$")
 
-ACTOR_PATTERN = re.compile(r"(?P<name>\w+)(\s*->\s*(?P<target>))?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*(?P<speech>.*)?$")
+ACTOR_PATTERN = re.compile(r"(?P<name>\w+)(\s*->\s*(?P<target>\w+))?\s*(:\s*(?P<parenthetical>\(.*\))?\s*(?P<speech>.*))?$")
 
 # name=m.groups()['firstactor'], target=m.groups()['secondactor']
 

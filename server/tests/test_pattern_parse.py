@@ -58,6 +58,28 @@ def test_scene_pattern(victim, locationname, properties):
     assert properties == props
 
 
+@pytest.mark.parametrize("victim,name,properties,words", [
+    ("Character: (property)", "Character", ['property'], "words"),
+    ("Character: thought text", "Character", [], "words"),
+    ("Character -> Target: (trailing) speech text", "Character", ["trailing"], "words"),
+    ("Character -> Target: (comma,emotion) speech text", "Character", ["comma", "emotion"], "words"),
+])
+def test_action_pattern(victim, name, properties, words):
+    m = ACTOR_PATTERN.match(victim)
+
+    g = m.groupdict()
+
+    assert name == g['name']
+
+
+    props = parse_paranthetical(g['parenthetical'])
+    print(g, props)
+
+    assert properties == props
+
+
+
+
 
 def test_story_txt():
     try:
