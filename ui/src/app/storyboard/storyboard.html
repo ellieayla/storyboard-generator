@@ -1,4 +1,4 @@
+<h1>{{storyboard.title}}</h1>
 <div class="panels" *ngIf="storyboard">
-  <h1>{{storyboard.title}}</h1>
   <app-panel *ngFor="let panel of storyboard.panels" [panel]="panel"></app-panel>
 </div>

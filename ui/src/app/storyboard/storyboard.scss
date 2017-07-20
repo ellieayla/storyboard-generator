@@ -13,21 +13,11 @@
 }
 
 h1 {
-  /*background-color: #fff; 
-  @include filter-gradient(#fff, #ddd, horizontal); 
-  @include background-image(linear-gradient(left top, #fff 0%,#ddd 100%));*/
-  background: #fff;
-  background: -moz-linear-gradient(-60deg, #fff 0%, #ddd 100%);
-  background: -webkit-linear-gradient(-60deg, #fff 0%,#ddd 100%);
-  background: linear-gradient(120deg, #fff 0%, #ddd 100%);
-  border: 2px solid #5a5a5a;
   font-family: ShadowsIntoLight;
-  font-size: 24px;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 30px;
-  margin: 0 24px 24px 0;
-  width: 180px;
-  padding: 12px;
-  text-align: center;
+  margin-top: 0;
 }
 
 app-panel {
