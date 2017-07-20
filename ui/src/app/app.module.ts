@@ -8,10 +8,10 @@ import { InstructionsComponent } from './instructions/instructions';
 import { StoryboardComponent } from './storyboard/storyboard';
 import { PanelComponent } from './panel/panel';
 import { StoryboardApi } from './api/storyboard.api';
-import { ROUTING } from "./app.routing";
-import { HomeComponent } from "./home/home.component";
+import { ROUTING } from './app.routing';
+import { HomeComponent } from './home/home.component';
 import { DocumentationComponent } from './documentation/documentation';
-
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -26,6 +26,7 @@ import { DocumentationComponent } from './documentation/documentation';
   imports: [
     BrowserModule,
     HttpModule,
+    FormsModule,
     ClarityModule.forRoot(),
     ROUTING
   ],

@@ -4,28 +4,72 @@
  * The full license information can be found in LICENSE in the root directory of this project.
  */
 
-import { Component } from "@angular/core";
+import { Component, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
 import { StoryboardApi, Storyboard } from '../api/storyboard.api';
+import { Subscription } from 'rxjs/Rx';
 
 @Component({
     styleUrls: ['./home.component.scss'],
     templateUrl: './home.component.html',
 })
-export class HomeComponent {
-
+export class HomeComponent implements OnDestroy {
 
   public storyboard: Storyboard;
 
+  private _story: string;
+
+  private paramsSubscription: Subscription;
+
   constructor(
-    private api: StoryboardApi
+    private api: StoryboardApi,
+    private router: Router,
+    private activeRoute: ActivatedRoute,
+    private cd: ChangeDetectorRef
   ) {
-    // TODO: Define input
-    const input = '';
-    this.api.render(input)
-      .then(storyboard => {
-        if (storyboard.panels.length > 0) {
-          this.storyboard = storyboard;
-        }
-      });
+
+    // Load the query params and update the story if it's been passed in
+    this.paramsSubscription = this.activeRoute.queryParams.subscribe(params => {
+      if (params.story) {
+        this._story = params.story;
+      }
+    });
   }
+
+  /** renders the current story into a storyboard */
+  public renderStory() {
+    if (this.story) {
+      this.api.render(this._story)
+        .then(storyboard => {
+          if (storyboard.panels.length > 0) {
+            this.storyboard = storyboard;
+          }
+        });
+    }
+  }
+
+  public ngOnDestroy() {
+    if (this.paramsSubscription) {
+      this.paramsSubscription.unsubscribe();
+    }
+  }
+
+  public get story(): string {
+    return this._story;
+  }
+
+  public set story(story: string) {
+    this._story = story;
+
+    // Render the updated story
+    this.renderStory();
+
+    // Update router state with new story
+    this.router.navigate([''], {
+      relativeTo: this.activeRoute,
+      queryParams: { story },
+      replaceUrl: true
+    });
+  }
+
 }
