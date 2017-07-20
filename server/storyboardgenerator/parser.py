@@ -1,8 +1,8 @@
-from .scene import Actor, Entity, Location, Speech
+from .scene import LineOfLocation, LineOfAction
 
 import re
 
-SCENE_PATTERN = re.compile(r"([A-Z0-9 ]+)\s*:?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*$")
+SCENE_PATTERN = re.compile(r"(?P<name>[A-Z0-9 ]+)\s*:?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*$")
 ACTOR_PATTERN = re.compile(r"(?P<name>\w+)(\s*->\s*(?P<target>))?\s*(:\s*(?P<parenthetical>\(\w+\))?)?\s*(?P<speech>.*)?$")
 
 # name=m.groups()['firstactor'], target=m.groups()['secondactor']
@@ -28,12 +28,12 @@ def parse(string):
 
         m = SCENE_PATTERN.match(line)
         if m:
-            yield Location(name=m.groups()[0])
+            yield LineOfLocation(**m.groupdict())
             continue
 
         m = ACTOR_PATTERN.match(line)
         if m:
-            yield Speech(**m.groupdict())
+            yield LineOfAction(**m.groupdict())
             continue
 
         raise ParseError(line)
