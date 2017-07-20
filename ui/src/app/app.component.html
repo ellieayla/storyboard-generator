@@ -1,3 +1,24 @@
+<clr-main-container>
+  <clr-header>
+    <div class="branding">
+      <!--clr-icon shape="vm-bug"></clr-icon-->
+      <span class="title">Storyboard Generator</span>
+    </div>
+    <div class="header-actions">
+        <a href="javascript://" class="nav-link nav-icon">
+            <clr-icon shape="export"></clr-icon>
+        </a>
+    </div>
+  </clr-header>
+  <app-storyboard [storyboard]="storyboard"></app-storyboard>
+  <div class="content-container">
+    <div class="content-area">
+      <app-writer (storyChanged)="story = $event"></app-writer>
+    </div>
+  </div>
+</clr-main-container>
 
-<app-writer (storyChanged)="story = $event"></app-writer>
-<app-storyboard [storyboard]="storyboard"></app-storyboard>
+
+
+		 
+

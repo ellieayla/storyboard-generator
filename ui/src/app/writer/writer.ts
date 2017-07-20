@@ -9,26 +9,39 @@ export class WriterComponent {
 
   @Output() storyChange = new EventEmitter<string>();
 
-  private _story: string = `
-ROOM 1
+  private _story: string = `ROOM A (computer)
+Mark: (confused)
+Narrator: Mark is very confused
+
+ROOM B (computer)
+Sarah: (happy)
+Narrator: Sarah is happy!
+
+ROOM C (computer)
+Ethan: (reverse)
+Narrator: Ethan is actually doing work...
+
+ROOM D
 Jamie: (blue shirt)
 Sign: App Owner: Jaime
 Narrator: Ethan looks up the villain VM's owner, Jaime.
-ROOM 2
+
+ROOM E
 Ethan: (purple shirt,anxious)
 Ethan -> Jaime: Here's the situation...
 Narrator: Ethan calls Jamie and explains the situation.
 Jaime -> Ethan: It's okay to power off the VM.
 Narrator: Jaime tells Ethan the issue is being fixed and it's ok to restart the VM as a temporary workaround.
 Ethan: (happy) This is going to be easy.
-Syntax structure
+
 SCENE
 Character: (property)
 Character: thought text
 Character -> Character: (property,emotion) speech text
-Example
+
 ROOM 1
 Jaime: (blue shirt)
+
 ROOM 2
 Ethan: (purple shirt)
 Jaime -> Ethan: (phone) It's ok to power off the VM.
