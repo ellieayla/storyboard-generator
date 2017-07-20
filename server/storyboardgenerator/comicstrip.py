@@ -51,7 +51,7 @@ class Entity(UserList):
         super().append(item)
 
 
-class Actor(Entity):
+class RenderedActor(Entity):
     """A person or other speaking object. Owns its own Words. Is NOT a global construct. References art."""
     _cost = 1
 
@@ -84,6 +84,6 @@ class Panel(Entity):
 
     _capacity = {
         # Class, maximum cost
-        Actor: 2,
+        RenderedActor: 2,
         Words: 85
     }

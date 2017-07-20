@@ -1,5 +1,5 @@
 import pytest
-from storyboardgenerator.comicstrip import Entity, Panel, Actor, CostExceeded, Words
+from storyboardgenerator.comicstrip import Entity, Panel, RenderedActor, CostExceeded, Words
 
 
 def test_single_cost():
@@ -42,8 +42,8 @@ def test_recursive_cost():
 def test_cost_exceeded():
     panel = Panel()
 
-    e2 = Actor()
-    e3 = Actor()
+    e2 = RenderedActor()
+    e3 = RenderedActor()
 
     panel.append(e2)
     panel.append(e3)
@@ -51,7 +51,7 @@ def test_cost_exceeded():
     print(panel)
 
     with pytest.raises(CostExceeded) as excinfo:
-        e4 = Actor()
+        e4 = RenderedActor()
         panel.append(e4)
 
 def test_cost_exceeded_recursive():
@@ -59,7 +59,7 @@ def test_cost_exceeded_recursive():
     longwords = Words(value="A very long sequence of words that will push above the capacity of a single panel and force an exception to be raised.")
 
     panel = Panel()
-    actor = Actor()
+    actor = RenderedActor()
 
     actor.append(shortwords)
     panel.append(actor)
@@ -67,7 +67,7 @@ def test_cost_exceeded_recursive():
 
     # this will fail
     panel = Panel()
-    actor = Actor()
+    actor = RenderedActor()
 
     with pytest.raises(CostExceeded) as excinfo:
         actor.append(shortwords)
