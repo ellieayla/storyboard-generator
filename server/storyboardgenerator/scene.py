@@ -35,6 +35,9 @@ class Location(Entity):
 
 
 class Scene(object):
+    """
+    Conceptual model for a scene, including a short-list of the Locations and Actors participating.
+    """
     @property
     def actor_names(self):
         return set(self.actors.keys())
@@ -49,8 +52,6 @@ class Scene(object):
         self.actions = []
 
         first_seen_location = None
-
-
 
         for e in entities:
             if type(e) == Location:

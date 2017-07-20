@@ -5,12 +5,12 @@ from storyboardgenerator.scene import Scene
 
 STORY = """
 
-ROOM 1
+ROOM 1 (computer)
 Jamie: (blue shirt)
 Sign: App Owner: Jaime
 Narrator: Ethan looks up the villain VM's owner, Jaime.
 
-ROOM 2
+ROOM 2: (stuff)
 Ethan: (purple shirt,anxious)
 Ethan -> Jaime: Here's the situation...
 Narrator: Ethan calls Jamie and explains the situation.
@@ -39,6 +39,7 @@ Narrator: Jaime tells Ethan the issue  (renders outside)
 Narrator -> Jaime: Jaime is the application owner  (renders inside)
 """
 
+
 def test_story_txt():
     try:
         story = list(parse(STORY))
@@ -49,11 +50,13 @@ def test_story_txt():
 
     assert len(story) == 24
 
+
 def test_story_txt_to_Scene():
     story = list(parse(STORY))
 
     scene = Scene(story)
     assert 'Jamie' in str(scene)
+
 
 def test_Scene_as_panels():
     story = list(parse(STORY))
