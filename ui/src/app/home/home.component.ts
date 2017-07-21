@@ -17,7 +17,7 @@ export class HomeComponent implements OnDestroy {
 
   public storyboard: Storyboard;
 
-  private _story: string;
+  private _story: string = '';
 
   private paramsSubscription: Subscription;
 
@@ -61,6 +61,7 @@ export class HomeComponent implements OnDestroy {
 
   public set story(story: string) {
     if (!story) {
+      console.log('undefined');
       // No story to create
       this._story = '';
     } else {
@@ -68,12 +69,13 @@ export class HomeComponent implements OnDestroy {
       this._story = story;
     }
 
+    console.log('new story:', this.story);
     this.renderStory();
 
     // Update router state with new story
     this.router.navigate([''], {
       relativeTo: this.activeRoute,
-      queryParams: { story: btoa(story) },
+      queryParams: { story: btoa(this.story) },
       replaceUrl: true
     });
   }
@@ -83,12 +85,12 @@ export class HomeComponent implements OnDestroy {
     const tinyUrl = `http://url.vmware.com/?url=${window.location}`;
     window.open(tinyUrl, '_blank');
   }
-  
+
   public togglePreview() {
-    var x = document.getElementById('home').className;
-    if (x != 'preview') {
+    let x = document.getElementById('home').className;
+    if (x !== 'preview') {
       x = 'preview';
-    }else{
+    } else {
       x = '';
     }
     document.getElementById('home').className = x;

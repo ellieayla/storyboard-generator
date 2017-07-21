@@ -1,5 +1,6 @@
 import { Component, Input, OnChanges, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { StoryboardApi, Panel, Position, Layer } from '../api/storyboard.api';
+import { ASSET_SERVER_URL } from '../api/index';
 
 interface Offset {
   x: number;
@@ -361,7 +362,7 @@ export class PanelComponent implements OnChanges, AfterViewInit {
       };
 
       // Initiate the load
-      image.src = url;
+      image.src = ASSET_SERVER_URL + url;
     });
   }
 }

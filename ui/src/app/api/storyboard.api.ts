@@ -1,6 +1,7 @@
 
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
+import { API_SERVER_URL } from '.';
 
 export enum Position {
   LEFT, RIGHT, CENTER
@@ -34,44 +35,44 @@ export class StoryboardApi {
   public render(story: any): Promise<Storyboard> {
 
     // story-generator server endpoint
-    const url = 'http://127.0.0.1:5000/render';
+    const url = `${API_SERVER_URL}/render`;
 
-    // return new Promise((resolve, reject) => {
-    //   this.http.post(url, story)
-    //     .subscribe(response => {
-    //       console.log('RESPONSE:', response.json());
-    //       resolve(response.json());
-    //     });
-    // });
+    return new Promise((resolve, reject) => {
+      this.http.post(url, story)
+        .subscribe(response => {
+          console.log('RESPONSE:', response.json());
+          resolve(response.json());
+        });
+    });
 
     // tslint:disable-next-line
     // return Promise.resolve({"title": "My First Story", "panels": [{"caption": "Is this thing on?", "layer": {"url": "/assets/ComputerScreenFront.png"}, "children": [{"url": "/assets/Bodies/Green Body.png"}]}]});
 
-    return Promise.resolve({
-      title: 'The Power of Love',
-      panels: [{
-        layer: {
-          url: '/assets/Computer Screen Front.png',
-          children: [{
-            text: 'hello world',
-            position: Position.LEFT
-          }, {
-            url: '/assets/Bodies/body-green.png',
-            position: Position.RIGHT,
-            children: [{
-              url: '/assets/Heads/head-bronze.png',
-            }, {
-              url: '/assets/Faces/face-confused.png',
-            }, {
-              url: '/assets/Accessories/bow-blue.png',
-            }, {
-              url: '/assets/Arms/arms-whatever.png',
-            }]
-          }]
-        },
-        caption: 'test'
-      }]
-    });
+    // return Promise.resolve({
+    //   title: 'The Power of Love',
+    //   panels: [{
+    //     layer: {
+    //       url: '/assets/Computer Screen Front.png',
+    //       children: [{
+    //         text: 'hello world',
+    //         position: Position.LEFT
+    //       }, {
+    //         url: '/assets/Bodies/body-green.png',
+    //         position: Position.RIGHT,
+    //         children: [{
+    //           url: '/assets/Heads/head-bronze.png',
+    //         }, {
+    //           url: '/assets/Faces/face-confused.png',
+    //         }, {
+    //           url: '/assets/Accessories/bow-blue.png',
+    //         }, {
+    //           url: '/assets/Arms/arms-whatever.png',
+    //         }]
+    //       }]
+    //     },
+    //     caption: 'test'
+    //   }]
+    // });
 
   }
 }
