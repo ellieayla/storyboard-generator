@@ -91,12 +91,6 @@ Narrator: Jaime tells Ethan the issue is being fixed and it's okay to  restart t
     });
   }
 
-  /** Generates a tinyurl for the current state of the storyboard */
-  public generateTinyUrl() {
-    const tinyUrl = `http://url.vmware.com/?url=${window.location}`;
-    window.open(tinyUrl, '_blank');
-  }
-
   public togglePreview() {
     let x = document.getElementById('home').className;
     if (x !== 'preview') {

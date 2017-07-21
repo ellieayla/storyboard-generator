@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 
 @Component({
@@ -7,5 +8,21 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
+  private showShareButton: boolean = true;
 
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
+    // Show the share button if we're on the Story page.
+    router.events.subscribe(() => {
+      this.showShareButton = this.router.url.indexOf('/home') > -1;
+    });
+  }
+
+  /** Generates a tinyurl for the current state of the storyboard */
+  public generateTinyUrl() {
+    const tinyUrl = `http://url.vmware.com/?url=${window.location}`;
+    window.open(tinyUrl, '_blank');
+  }
 }
