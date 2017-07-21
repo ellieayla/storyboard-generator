@@ -98,7 +98,7 @@ def renderPanel(panel):
     actors = []
     for actor in panel.children(RenderedActor):
         actors.append(renderActor(actor))
-    response['children'] = actors
+    response['layer']['children'] = actors
 
     return response
 
