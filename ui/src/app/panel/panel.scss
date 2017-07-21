@@ -24,6 +24,12 @@ canvas {
   width: 180px;
 }
 
-:host-context(.preview) canvas {
-  width: 360px;
+:host-context(.preview) {
+  canvas {
+    width: 360px;
+  }
+  .caption {
+    font-size: 24px;
+    line-height: 30px;
+  }
 }

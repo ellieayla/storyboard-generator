@@ -83,5 +83,15 @@ export class HomeComponent implements OnDestroy {
     const tinyUrl = `http://url.vmware.com/?url=${window.location}`;
     window.open(tinyUrl, '_blank');
   }
+  
+  public togglePreview() {
+    var x = document.getElementById('home').className;
+    if (x != 'preview') {
+      x = 'preview';
+    }else{
+      x = '';
+    }
+    document.getElementById('home').className = x;
+  }
 
 }
