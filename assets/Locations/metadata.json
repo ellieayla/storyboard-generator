@@ -35,6 +35,20 @@
       ]
     },
     {
+      "url": "computer-default.png",
+      "type": "location",
+      "characteristics": [
+	"computer",
+	"screen",
+	"office",
+	"desk",
+	"default",
+	"show",
+	"explain",
+	"demo"
+      ]
+    },
+    {
       "url": "computer-diagonal.png",
       "type": "location",
       "characteristics": [
