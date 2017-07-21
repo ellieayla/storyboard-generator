@@ -10,10 +10,9 @@ export class DocumentationComponent {
 
   public characteristics = {};
 
-  public locations = {};
-  public bodies = {};
-  public heads = {};
-
+  public locations = [];
+  public bodies = [];
+  public heads = [];
 
   constructor(
     private characteristicsApi: CharacteristicsApi
@@ -24,6 +23,7 @@ export class DocumentationComponent {
 
       this.locations = this.extractTypes('location');
       this.bodies = this.extractTypes('body');
+      console.log('bodies:', this.bodies);
       this.heads = this.extractTypes('head');
 
       console.log(this.locations);
@@ -33,15 +33,18 @@ export class DocumentationComponent {
   }
 
   private extractTypes(type: string): any {
-    const found = {};
+    const found = [];
     Object.keys(this.characteristics).map(key => {
       const values = <any[]>this.characteristics[key];
       const matchedValues = values.filter(v => v.type === type);
 
       if (matchedValues.length > 0) {
-        found[key] = matchedValues;
+        found.push({
+          type: key,
+          values: matchedValues
+        });
       }
     });
     return found;
-  };
+  }
 }
