@@ -26,9 +26,21 @@ def render():
     )
     return response
 
+
 @app.route('/assets')
 def metadata():
-    return jsonify(actorAttributes)
+    response = app.response_class(
+        response=jsonify(actorAttributes),
+        status=200,
+        mimetype='application/json',
+        headers={
+            'Access-Control-Allow-Origin': '*',
+            "Access-Control-Allow-Methods": "OPTIONS, GET, POST, PUT, PATCH, DELETE",
+            "Access-Control-Allow-Headers": "Content-Type, Authorization",
+        }
+    )
+    return response
+
 
 @app.route('/assets/<path:filename>')
 def asset(filename):
