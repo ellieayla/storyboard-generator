@@ -34,9 +34,13 @@ export class HomeComponent implements OnDestroy {
       }
     });
 
-    this.story = `ROOM A (computer)
-Mark: (confused)
-Narrator: Mark is very confused`;
+    this.story = `
+#Title
+Richard:words`;
+
+//     this.story = `ROOM A (computer)
+// Mark: (confused)
+// Narrator: Mark is very confused`;
   }
 
   /** renders the current story into a storyboard */
