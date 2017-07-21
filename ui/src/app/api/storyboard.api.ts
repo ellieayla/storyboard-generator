@@ -34,42 +34,42 @@ export class StoryboardApi {
 
   public render(story: any): Promise<Storyboard> {
 
-    // story-generator server endpoint
-    const url = `${API_SERVER_URL}/render`;
+    // // story-generator server endpoint
+    // const url = `${API_SERVER_URL}/render`;
 
-    return new Promise((resolve, reject) => {
-      this.http.post(url, story)
-        .subscribe(response => {
-          console.log('RESPONSE:', response.json());
-          resolve(response.json());
-        });
-    });
-
-    // return Promise.resolve({
-    //   title: 'The Power of Love',
-    //   panels: [{
-    //     layer: {
-    //       url: '/assets/ComputerScreenFront.png',
-    //       children: [{
-    //         text: 'hello world',
-    //         position: Position.LEFT
-    //       }, {
-    //         url: '/assets/Bodies/body-green.png',
-    //         position: Position.RIGHT,
-    //         children: [{
-    //           url: '/assets/Heads/head-bronze.png',
-    //         }, {
-    //           url: '/assets/Faces/face-confused.png',
-    //         }, {
-    //           url: '/assets/Accessories/bow-blue.png',
-    //         }, {
-    //           url: '/assets/Arms/arms-whatever.png',
-    //         }]
-    //       }]
-    //     },
-    //     caption: 'test'
-    //   }]
+    // return new Promise((resolve, reject) => {
+    //   this.http.post(url, story)
+    //     .subscribe(response => {
+    //       console.log('RESPONSE:', response.json());
+    //       resolve(response.json());
+    //     });
     // });
+
+    return Promise.resolve({
+      title: 'The Power of Love',
+      panels: [{
+        layer: {
+          url: '/assets/ComputerScreenFront.png',
+          children: [{
+            text: 'hello world',
+            position: Position.LEFT
+          }, {
+            url: '/assets/Bodies/body-green.png',
+            position: Position.RIGHT,
+            children: [{
+              url: '/assets/Heads/head-bronze.png',
+            }, {
+              url: '/assets/Faces/face-confused.png',
+            }, {
+              url: '/assets/Accessories/bow-blue.png',
+            }, {
+              url: '/assets/Arms/arms-whatever.png',
+            }]
+          }]
+        },
+        caption: 'test'
+      }]
+    });
 
   }
 }
