@@ -23,10 +23,9 @@ export class DocumentationComponent {
 
       this.locations = this.extractTypes('location');
       this.bodies = this.extractTypes('body');
-      console.log('bodies:', this.bodies);
       this.heads = this.extractTypes('head');
-
-      console.log(this.locations);
+      // console.log('bodies:', this.bodies);
+      // console.log(this.locations);
 
  
     });

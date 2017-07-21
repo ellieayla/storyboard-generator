@@ -4,15 +4,17 @@
   <p>Storyboard Generator is a tool to help R&D Product teams develop and create their own storyboards to help with the product design process. This project was inspired by the the CMBU UX team’s 2017 RADIO poster (<a href="https://radio.eng.vmware.com/2017/events/1646">"Using Storytelling to Promote Customer Experience,”</a> selected for the People’s Choice prize). Their poster asserted the value of using storytelling as a strategic tool to be used by teams throughout the product development process to build empathy for our user’s needs and create a shared vocabulary between teams.</p>
   <h2 id="storysyntax">Story Syntax</h2>
   <p>Specify the place ("SETTING") your story takes place and the characters acting in your story. <br>
-  Each time you change the SCENE, the background image the actors are placed on will change. <br> 
+  Use descriptive words in the parentheses to add more flavor to your scene or character. Once a description is set, you don't need to declare it again until it changes.<br>
+  To add a new panel change the setting; the background image the actors are placed on will change. Scenes can also be embelished with parenthetical descriptors<br> 
   Signify thought bubbles with ":" and speech to another character with "->".<br> 
-  Use descriptive words in the parentheses to add more flavor to your scene or character. Once a description is set, you don't need to declare it again until it changes.</p>
+  The Narrator is a special type of character and adds a caption to the panel.
+  </p>
   <br>
   #Title<br>
-  SETTING <br>
-  Character: (property)<br>
-  Character: thought text<br>
+  SETTING (property)<br>
+  Character: (property) thought text<br>
   Character -> Character: (property,emotion) speech text<br>
+  Narrator: caption text<br>
   //Comments
   <h3>Sample Syntax</h3>
   <div class="row">
@@ -25,7 +27,7 @@
   </pre>
     </div>
     <div class="col-xs-12 col-md-5">
-      <img src="../assets/ComputerScreenFront.png" alt="Mark is confused" height="300" width="500">
+      <img src="../assets/Mark_is_confused.png" alt="Mark is confused" height="300" width="500">
     </div>
   </div>
 
@@ -36,10 +38,10 @@
   <div class="row">
     <div class="col-xs-12 col-md-5">
     <!-- Insert the running list to pull down all the locations-->
-      <ul class="list">
-        <div ng-repeat="scene in locations">
-          <li>{{this.location}}</li>
-        </div>
+      <ul class="list" > <!-- id="limheight" -->
+<!--           <li *ngFor="let place of locations">
+            {{place.type}}
+          </li> -->
       </ul>
     </div>
     <div class="col-xs-12 col-md-5">
