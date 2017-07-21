@@ -1,29 +1,65 @@
-<!-- <textarea [(value)]="guidance"></textarea> -->
-
-<span>
-  <h3>Hello! Welcome to the Storyboard Generator</h3>
-  <p>Feel free to write your story as simply as you like. We've pre-populated some sample story code to get you started.</p> 
-    
-  <h4>Syntax structure</h4>
+<div class="content-container">
+<main class="content-area" hash-Listener id="content-area" style="position:relative">
+  <h1 id="introduction">Storyboard Generator Documentation</h1>
+  <p>Storyboard Generator is a tool to help R&D Product teams develop and create their own storyboards to help with the product design process. This project was inspired by the the CMBU UX team’s 2017 RADIO poster (<a href="https://radio.eng.vmware.com/2017/events/1646">"Using Storytelling to Promote Customer Experience,”</a> selected for the People’s Choice prize). Their poster asserted the value of using storytelling as a strategic tool to be used by teams throughout the product development process to build empathy for our user’s needs and create a shared vocabulary between teams.</p>
+  <h2 id="storysyntax">Story Syntax</h2>
   <p>Specify the place ("SCENE") your story takes place, the characters acting in your story. Signify thought bubbles with ":" and speech to another character with "->". Use descriptive words in the parentheses to add more flavor to your scene or character.  Once a description is set, you don't need to declare it again until it changes.</p>
-  
   <pre>
   SCENE (property)
   Character: (property)
   Character: thought text
   Character -> Character: (property,emotion) speech text
   </pre>
-  
-  <p>For example, a story using this syntax might look like:</p>
-  
-  <pre>
-  ROOM 1 (green)
-  Jaime: (blue shirt)
-  ROOM 2
-  Ethan: (purple shirt)
-  Jaime -> Ethan: (phone) It's ok to power off the VM.
+  <h2 id="scenes">Scenes</h2>
+  <p>
+    Blah blah blah here is the content about the backgrouds 
+  </p>
+  <h2 id="actors">Actors</h2>
+  <p>
+    Blah blah blah, here are the words about the actors 
+  </p>
+  <h2 id="parentheticals">Characteristics and Props</h2>
+  <p>
+    Blah blah blah, here are the words about the props description 
+  </p>
+    <h3 id="emotions">Emotions</h3>
+    <p>
+      Blah blah blah, here are the words about the emotions 
+    </p>
+    <h3 id="props">Props</h3>
+    <p>
+      Blah blah blah, here are the words about the emotions 
+    </p>
 
-  Ethan: That was easy  (thought bubble)
-  Ethan -> Ethan:  What was I thinking?   (speech bubble)
-  </pre>
-</span>
+</main>
+
+<nav class="sidenav clr-nav-level-2">
+  <section class="sidenav-content">
+    <section class="nav-group">
+      <label>
+        <a class="nav-link" href="/documentation#introduction">Introduction</a>
+      </label>
+      <label>
+        <a class="nav-link" href="/documentation#storysyntax">Story Syntax</a>
+      </label>
+      <label>
+        <a class="nav-link" href="/documentation#scenes">Scenes</a>
+      </label>
+      <label>
+        <a class="nav-link" href="/documentation#actors">Actors</a>
+      </label>
+      <label>
+        <a class="nav-link" href="/documentation#parentheticals">Characteristics and Props</a>
+      </label>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link" href="/documentation#emotions">Emotions</a>
+        </li>
+        <li>
+          <a class="nav-link" href="/documentation#props">Props</a>
+        </li>
+      </ul>
+    </section>
+  </section>
+</nav>
+</div>
