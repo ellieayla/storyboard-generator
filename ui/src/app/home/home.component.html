@@ -5,7 +5,7 @@
    </div>
    <app-storyboard [storyboard]="storyboard"></app-storyboard>
    <div class="editor">
-     <app-writer (storyChanged)="story = $event"></app-writer>
-     <app-instructions (instructionsChanged)="instructions = $event">  </app-instructions>
+     <app-writer [(story)]="story"></app-writer>
+     <app-instructions></app-instructions>
    </div>
 </div>

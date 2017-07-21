@@ -80,14 +80,8 @@ export class HomeComponent implements OnDestroy {
 
   /** Generates a tinyurl for the current state of the storyboard */
   public generateTinyUrl() {
-    const thisUrl = window.location;
-    console.log('thisUrl:', thisUrl);
-    const tinyUrl = `http://url.vmware.com/?url=${thisUrl}`;
-    console.log('tinyUrl:', tinyUrl);
-
+    const tinyUrl = `http://url.vmware.com/?url=${window.location}`;
     window.open(tinyUrl, '_blank');
-    // return urlTree;
   }
-
 
 }
