@@ -59,9 +59,202 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     this.render();
   }
 
-  private renderSpeech(text: string) {
+  private calculateBubbleSize(text: string, maxWidth: number, lineHeight: number, leftMargin: number, topMargin: number) {
+    // Based on desired maxWidth, figure out how many linewraps
+    // Return the total text height and the length of the longest line
+    // (may be less than max width if text breaks are imperfect)
+    var ctx = this.context;
+    var words = text.split(' ');
+    var line = '';
+    var textHeight = 0;
+    var longestLine = 0;
+    var maxTextWidth = maxWidth - 2*leftMargin;
+
+    for(var n = 0; n < words.length; n++) {
+      var testLine = line + words[n] + ' ';
+      var metrics = ctx.measureText(testLine);
+      var testWidth = metrics.width;
+      console.log("Line " + n + " width: " + testWidth)
+      if (testWidth > maxTextWidth && n > 0) {
+        // context.fillText(line, x, y);
+        line = words[n] + ' ';
+        textHeight += lineHeight;
+      }
+      else {
+        line = testLine;
+        if (testWidth > longestLine) {
+          longestLine = testWidth;
+        }
+      }
+    }
+    return {
+      height: textHeight + lineHeight/2 + topMargin*2,
+      width: longestLine + leftMargin*2
+    };
+
+  }
+
+  private createBubblePath(wctx, width, height, tailWidth, orientation) {
+    // var ctx = this.context;
+    var ctx = wctx;
+    var ih = Math.max(height-100, 0);
+    var iw = Math.max(width-100, 0);
+    var tw = tailWidth;
+
+    // ctx.moveTo(x, y);
+
+    ctx.beginPath();
+    // Move to top
+    ctx.moveTo(50+tw, 0);
+    // Arc to left edge
+    ctx.quadraticCurveTo(0+tw, 0, 0+tw, 27.5);
+
+    // Begin talk point
+    ctx.quadraticCurveTo(-5+tw, 40, 0, 45);
+    // End talk point
+    ctx.quadraticCurveTo(-10+tw, 55, 0+tw, 55)
+
+    // Left expandy line gap
+    ctx.lineTo(0+tw, 55+ih);
+    // Arc to bottom
+    ctx.quadraticCurveTo(0+tw, 75+ih, 41+tw, 75+ih)
+    // Bottom expandy line gap
+    ctx.lineTo(41+iw+tw, 75+ih);
+    // Arc to right edge
+    ctx.quadraticCurveTo(100+iw+tw, 75+ih, 100+iw+tw, 37.5+ih);
+    // Right expandy line gap
+    ctx.lineTo(100+iw+tw, 36)
+    // Arc to top
+    ctx.quadraticCurveTo(100+iw+tw, 0, 51+iw+tw, 0);
+    // Top expandy line gap
+    ctx.lineTo(50+tw, 0);
+    ctx.closePath();
+  }
+
+  private strokeBubble(wctx: any, width: number, height: number, tailWidth: number, orientation: string) {
+    // var ctx = this.context;
+    // console.log(this.context.fillStyle);
+    this.createBubblePath(wctx, width, height, tailWidth, orientation);
+    wctx.stroke();
+  }
+
+  private fillBubble(wctx: any, width: number, height: number, tailWidth: number, orientation: string) {
+    // var ctx = this.context;
+    this.createBubblePath(wctx, width, height, tailWidth, orientation);
+    wctx.fill();
+  }
+
+  private createImage(w: number,h: number){
+    console.log("creating temp canvas")
+    var image = document.createElement("canvas");
+    console.log(image);
+    image.width = w;
+    console.log(image.width);
+    image.height = h;
+    console.log(image.height)
+    console.log(image.getContext("2d"))
+    // image.ctx = image.getContext("2d");
+    return image;
+  }
+
+  private inOutStrokeBubble(width: number, height: number, tailWidth: number, orientation: string, strokeWidth: number, style: string, where: string){
+    //  clear the workspace
+    var cw = (<HTMLCanvasElement>this.canvas.nativeElement).width;
+    var ch = (<HTMLCanvasElement>this.canvas.nativeElement).height;
+    var ctx = this.context;
+    var workCtx = this.createImage(cw, ch);
+    var wctx = workCtx.getContext("2d");
+    console.log("Got wctx");
+    console.log(wctx);
+    wctx.globalCompositeOperation ="source-over";
+    wctx.clearRect(0, 0, workCtx.width, workCtx.height);
+
+    // set the width to double
+    wctx.lineWidth = strokeWidth*2;
+    wctx.strokeStyle = style;
+
+    // fill colour does not matter here as its not seen
+    wctx.fillStyle = "white";
+
+    // can use any join type
+    wctx.lineJoin = "round";
+
+    // draw the shape outline at double width
+
+    this.strokeBubble(wctx, width, height, tailWidth, orientation);
+
+    // set comp to in.
+    // in means leave only pixel that are both in the source and destination
+    if (where.toLowerCase() === "in") {
+        wctx.globalCompositeOperation ="destination-in";
+    } else {
+        // out means only pixels on the destination that are not part of the source
+        wctx.globalCompositeOperation ="destination-out";
+    }
+    this.fillBubble(wctx, width, height, tailWidth, orientation);
+    console.log(workCtx);
+    ctx.drawImage(workCtx, 0, 0);
+  }
+
+  private wrapText(text: string, x: number, y: number, maxWidth: number, lineHeight: number) {
+    var context = this.context;
+
+    var words = text.split(' ');
+    var line = '';
+
+    for(var n = 0; n < words.length; n++) {
+      var testLine = line + words[n] + ' ';
+      var metrics = context.measureText(testLine);
+      var testWidth = metrics.width;
+      if (testWidth > maxWidth && n > 0) {
+        context.fillText(line, x, y);
+        line = words[n] + ' ';
+        y += lineHeight;
+      }
+      else {
+        line = testLine;
+      }
+    }
+    context.fillText(line, x, y);
+  }
+
+  private renderSpeech(text: string = "Hello!", x: number = 0, y: number = 0, maxWidth: number = 250, orientation: string = "left") {
     // TODO: render the text
-    console.log('renderSpeach:', text);
+    var ctx = this.context;
+    ctx.font = '16pt Calibri';
+    ctx.fillStyle = '#fff';
+    ctx.translate(x, y);
+    var textMargin = {
+      left: 25,
+      top: 40
+    }
+    var lineHeight = 25;
+    var tailWidth = 20;
+    var textOffset = 0;
+
+    var bubbleSize = this.calculateBubbleSize(text, maxWidth, lineHeight, textMargin.left, textMargin.top)
+    console.log(bubbleSize);
+    if (orientation == "left") {
+      textOffset = tailWidth;
+    }
+    if (orientation == "right") {
+      // Flip the drawing direction
+      textOffset = -(bubbleSize.width + tailWidth);
+      ctx.scale(-1, 1);
+    }
+    this.fillBubble(ctx, bubbleSize.width, bubbleSize.height, tailWidth, orientation);
+    this.inOutStrokeBubble(bubbleSize.width, bubbleSize.height, tailWidth, orientation, 20, "rgb(211,237,247)", "in");
+    this.inOutStrokeBubble(bubbleSize.width, bubbleSize.height, tailWidth, orientation, 3, "rgb(0,0,0)", "in");
+
+
+    if (orientation == "right") {
+      // Flip it back before rendering the text
+      ctx.scale(-1, 1);
+    }
+    ctx.fillStyle = '#000';
+    this.wrapText(text, textMargin.left + textOffset, textMargin.top, maxWidth-(2*textMargin.left), lineHeight);
+
+    console.log('renderSpeech:', text);
   }
 
   /**
@@ -81,6 +274,7 @@ export class PanelComponent implements OnChanges, AfterViewInit {
         layers.forEach((layer: RenderDetails) => {
           this.context.drawImage(layer.image, layer.offset.x, layer.offset.y, layer.dimensions.width, layer.dimensions.height);
         });
+        this.renderSpeech("Hello, World!", 50, 50, 100, "left");
       });
 
     // TODO: this should be done inside the rendering above
