@@ -3,6 +3,7 @@ from storyboardgenerator import everything, actorAttributes
 
 from flask import Flask, send_from_directory, request, safe_join, jsonify
 import os.path
+import json
 
 app = Flask(__name__)
 
@@ -30,7 +31,7 @@ def render():
 @app.route('/assets')
 def metadata():
     response = app.response_class(
-        response=jsonify(actorAttributes),
+        response=json.dumps(actorAttributes),
         status=200,
         mimetype='application/json',
         headers={
