@@ -9,7 +9,7 @@ WORKDIR /ui
 
 #ADD docker-npm-proxy /ui/.npmrc
 RUN yarn --verbose
-RUN yarn build
+RUN yarn build -- --prod --aot
 
 RUN find /ui/dist
 
