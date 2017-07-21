@@ -5,16 +5,15 @@
       "type": "bow",
       "characteristics": [
         "blue bow",
-        "light blue",
-	"bow"
+        "bow"
       ]
     },
     {
       "url": "bow-red.png",
       "type": "bow",
       "characteristics": [
-        "red",
-	"red bow"
+        "red bow",
+        "minnie"
       ]
     },
     {
@@ -37,7 +36,7 @@
       "type": "glasses",
       "characteristics": [
         "round glasses",
-	"harry potter"
+        "harry potter"
       ]
     },
     {
@@ -45,7 +44,7 @@
       "type": "glasses",
       "characteristics": [
         "square glasses",
-	"hipster"
+        "hipster"
       ]
     },
     {
@@ -53,22 +52,24 @@
       "type": "glasses",
       "characteristics": [
         "sunglasses",
-	"cool",
-	"shades"
+        "cool",
+        "shades"
       ]
     },
     {
       "url": "glasses-thin.png",
       "type": "glasses",
       "characteristics": [
-        "thin glasses"
+        "thin glasses",
+        "wire rim"
       ]
     },
     {
       "url": "headset.png",
       "type": "headwear",
       "characteristics": [
-        "headset"
+        "headset",
+        "bluetooth"
       ]
     },
     {
@@ -86,7 +87,7 @@
       "characteristics": [
         "straight mustache",
         "old-timey",
-	"mustache",
+        "mustache",
         "thin",
         "straight"
       ]
@@ -95,9 +96,8 @@
       "url": "tie-black.png",
       "type": "tie",
       "characteristics": [
+	    "black tie",
         "tie",
-        "black",
-	"black tie",
         "serious",
         "business"
       ]
@@ -107,9 +107,16 @@
       "type": "tie",
       "characteristics": [
         "blue tie",
-        "dark blue",
-        "purple",
         "nice"
+      ]
+    },
+    {
+      "url": "tie-red.png",
+      "type": "tie",
+      "characteristics": [
+        "red tie",
+        "power",
+        "politician"
       ]
     },
     {
