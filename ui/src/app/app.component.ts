@@ -8,7 +8,8 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  private showShareButton: boolean = true;
+
+  public showShareButton: boolean = true;
 
   constructor(
     private router: Router,
