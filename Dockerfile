@@ -1,6 +1,6 @@
 
 FROM node:7
-MAINTAINER Team Awesomenss (awesomeness@localhost.com)
+MAINTAINER Team Awesomeness (team-awesomeness@localhost)
 
 
 ADD ui /ui
