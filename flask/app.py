@@ -1,20 +1,13 @@
 
 from storyboardgenerator import everything
 
-from flask import Flask, send_from_directory, request
+from flask import Flask, send_from_directory, request, safe_join
 import os.path
 
 app = Flask(__name__)
 
 
 app.config.from_envvar('ASSETS_SETTINGS')
-
-
-@app.route("/")
-@app.route('/ui/<filename>')
-def serve_ui(filename="index.html"):
-    return send_from_directory(app.config['UI_PATH'], filename)
-
 
 @app.route("/render", methods=['POST'])
 def render():
@@ -34,20 +27,26 @@ def render():
     return response
 
 
-@app.route('/asset/<filename>')
+@app.route('/assets/<path:filename>')
 def asset(filename):
     return send_from_directory(app.config['ASSET_PATH'], filename)
 
+@app.route('/assets/<path:directory>/<path:filename>')
+def subasset(directory, filename):
+    print("Attempting to serve asset_from_directory %s, %s" % (directory, filename))
+    return send_from_directory(app.config['ASSET_PATH'], safe_join(directory, filename))
 
-@app.route('/asset/<directory>/<filename>')
-def asset_from_directory(directory, filename):
-    return send_from_directory(os.path.join(app.config['ASSET_PATH'], directory), filename)
+@app.route("/")
+@app.route("/home")
+@app.route("/documentation")
+@app.route("/<filename>")
+@app.route('/ui/<filename>')
+def serve_ui(filename="index.html"):
+    return send_from_directory(app.config['UI_PATH'], filename)
 
-"""
-@app.route('/asset/<filename>')
-def uploaded_file(filename):
-    return send_from_directory(app.config['ASSET_PATH'], filename)
-"""
+
+print("Serving UI out of %s" % app.config['UI_PATH'])
+print("Serving ASSETS out of %s" % app.config['ASSET_PATH'])
 
 if __name__ == "__main__":
     app.run()
