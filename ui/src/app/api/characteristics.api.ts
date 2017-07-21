@@ -14,17 +14,17 @@ export class CharacteristicsApi {
   public getCharacteristics(): Promise<any> {
 
 
-    return Promise.resolve(DEMO);
+    // return Promise.resolve(DEMO);
 
-    // // story-generator server endpoint
-    // const url = `${API_SERVER_URL}/assets`;
+    // story-generator server endpoint
+    const url = `${API_SERVER_URL}/assets`;
 
-    // return new Promise((resolve, reject) => {
-    //   this.http.get(url)
-    //     .subscribe(response => {
-    //       console.log('Asset Response:', response.json());
-    //       resolve(response.json());
-    //     });
-    // });
+    return new Promise((resolve, reject) => {
+      this.http.get(url)
+        .subscribe(response => {
+          console.log('Asset Response:', response.json());
+          resolve(response.json());
+        });
+    });
   }
 }

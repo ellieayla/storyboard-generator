@@ -17,19 +17,18 @@ export class HomeComponent implements OnDestroy {
 
   public storyboard: Storyboard;
 
-  private _story: string = `# My story
+  private _story: string = `# My First story
 Ethan: (blue, glasses, dark) Hi I'm Ethan
-//Narrator: Ethan looks up the villain VM's owner, Jaime
+Narrator: Ethan looks up the villain VM's owner, Jaime
 
-SPLIT (phone)
+SPLIT (couch)
 Jaime: (orange, phone)
 Ethan: (blue, glasses, dark, phone)
+Narrator: Ethan calls Jaime and explains the situation
 
-//Narrator: Ethan calls Jaime and explains the situation
-//Narrator: Jaime tells Ethan the issue is being fixed and it's okay to  restart the VM as a temporary workaround
-
-OUTSIDE
-Ethan: (blue, glasses, dark, phone) It's okay to power off the vm`;
+OUTSIDE (outside)
+Ethan:  It's okay to power off the vm
+Narrator: Jaime tells Ethan the issue is being fixed and it's okay to  restart the VM as a temporary workaround`;
 
   private paramsSubscription: Subscription;
 
