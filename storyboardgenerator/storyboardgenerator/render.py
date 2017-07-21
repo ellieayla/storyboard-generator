@@ -95,7 +95,7 @@ def renderPanel(panel):
     for prop in panel.props:
         print('prop:', prop)
         assets = getCharacteristic(prop, 'location')
-        print('******** assets:', assets)
+        print('assets:', assets)
         if assets.__len__() > 0:
             response['layer']['url'] = assets[0]['url']
             response['layer']['type'] = assets[0]['type']
@@ -106,7 +106,14 @@ def renderPanel(panel):
     # Actors
     actors = []
     for i, actor in enumerate(panel.children(RenderedActor)):
-        actors.extend(renderActor(actor, i))
+        if actor.name != 'Narrator':
+            actors.extend(renderActor(actor, i))
+        else:
+            words = actor.children(Words)
+            if words is not None:
+                for text in words:
+                    response['caption'] = text._data
+
     response['layer']['children'] = actors
 
     return response
@@ -151,7 +158,7 @@ def renderActor(actor, i=0):
                     if not actorContainsAccessoryType(asset['type']):
                         actorBody['accessories'].append(asset)
 
-    print('final actor:', actorBody);
+    print('final actor:', actorBody)
 
     # Convert the actor into asset model
     response = {
