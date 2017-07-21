@@ -3,44 +3,70 @@
   <h1 id="introduction">Storyboard Generator Documentation</h1>
   <p>Storyboard Generator is a tool to help R&D Product teams develop and create their own storyboards to help with the product design process. This project was inspired by the the CMBU UX team’s 2017 RADIO poster (<a href="https://radio.eng.vmware.com/2017/events/1646">"Using Storytelling to Promote Customer Experience,”</a> selected for the People’s Choice prize). Their poster asserted the value of using storytelling as a strategic tool to be used by teams throughout the product development process to build empathy for our user’s needs and create a shared vocabulary between teams.</p>
   <h2 id="storysyntax">Story Syntax</h2>
-  <p>Specify the place ("SCENE") your story takes place and the characters acting in your story. <br>
+  <p>Specify the place ("SETTING") your story takes place and the characters acting in your story. <br>
   Each time you change the SCENE, the background image the actors are placed on will change. <br> 
   Signify thought bubbles with ":" and speech to another character with "->".<br> 
   Use descriptive words in the parentheses to add more flavor to your scene or character. Once a description is set, you don't need to declare it again until it changes.</p>
-  <pre>
-  #Title
-  SCENE 
-  Character: (property)
-  Character: thought text
-  Character -> Character: (property,emotion) speech text
-  </pre>
+  <br>
+  #Title<br>
+  SETTING <br>
+  Character: (property)<br>
+  Character: thought text<br>
+  Character -> Character: (property,emotion) speech text<br>
+  //Comments
+  <h3>Sample Syntax</h3>
   <div class="row">
     <div class="col-xs-12 col-md-5">
   <pre>
   #Customer Confusion
   AT COMPUTER
-  Mark (green shirt, broze face, confused)
+  Mark (green, broze, confused)
   Narrator: Mark is very confused
   </pre>
     </div>
-    <div class="col-xs-12 col-md-5 offset-md-1">
+    <div class="col-xs-12 col-md-5">
       <img src="../assets/ComputerScreenFront.png" alt="Mark is confused" height="300" width="500">
     </div>
   </div>
 
-
-  <h2 id="scenes">Scenes</h2>
+  <h2 id="setting">Setting</h2>
   <p>
-    Blah blah blah here is the content about the backgrouds 
+    Settings describe the background or scene that the characters are acting in. Here are the list of available scenes you can set and some examples of how they may look.
   </p>
+  <div class="row">
+    <div class="col-xs-12 col-md-5">
+    <!-- Insert the running list to pull down all the locations-->
+      <ul class="list">
+        <div ng-repeat="scene in locations">
+          <li>{{this.location}}</li>
+        </div>
+      </ul>
+    </div>
+    <div class="col-xs-12 col-md-5">
+      <!-- <img src="../assets/ComputerScreenFront.png" alt="Mark is confused" height="300" width="500"> -->
+      <!-- Insert the running list to pull down all the locations images-->
+    </div>
+  </div>
+
   <h2 id="actors">Actors</h2>
   <p>
-    Blah blah blah, here are the words about the actors 
+    Your actors are a combination of their appearance and their clothing, both of which you can specify singularly with a color.
   </p>
+  <div class="row">
+    <div class="col-xs-12 col-md-3">
+    <!-- Insert the running list to pull down all the locations-->
+    </div>
+    <div class="col-xs-12 col-md-3">
+      <!-- <img src="../assets/ComputerScreenFront.png" alt="Mark is confused" height="300" width="500"> -->
+      <!-- Insert the running list to pull down all the locations images-->
+    </div>
+  </div>
+
   <h2 id="parentheticals">Characteristics and Props</h2>
   <p>
     Blah blah blah, here are the words about the props description 
   </p>
+
     <a id="emotions"><h3>Emotions</h3></a>
     <p>
       Blah blah blah, here are the words about the emotions 
@@ -62,7 +88,7 @@
         <a class="nav-link" href="/documentation#storysyntax">Story Syntax</a>
       </label>
       <label>
-        <a class="nav-link" href="/documentation#scenes">Scenes</a>
+        <a class="nav-link" href="/documentation#setting">Setting</a>
       </label>
       <label>
         <a class="nav-link" href="/documentation#actors">Actors</a>

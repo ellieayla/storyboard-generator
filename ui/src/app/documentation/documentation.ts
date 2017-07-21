@@ -20,11 +20,15 @@ export class DocumentationComponent {
   ) {
     this.characteristicsApi.getCharacteristics().then(response => {
       this.characteristics = response;
-      console.log('characteristics:', this.characteristics);
+      // console.log('characteristics:', this.characteristics);
 
       this.locations = this.extractTypes('location');
       this.bodies = this.extractTypes('body');
       this.heads = this.extractTypes('head');
+
+      console.log(this.locations);
+
+ 
     });
   }
 
