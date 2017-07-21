@@ -51,7 +51,7 @@ export class StoryboardApi {
       title: 'The Power of Love',
       panels: [{
         layer: {
-          url: '/assets/ComputerScreenFront.png',
+          url: '/assets/Computer Screen Front.png',
           children: [{
             text: 'hello world',
             position: Position.LEFT
