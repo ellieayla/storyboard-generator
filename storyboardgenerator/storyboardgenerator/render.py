@@ -9,22 +9,32 @@ from storyboardgenerator.comicstrip import ComicStrip, Panel, RenderedActor, Wor
 
 ASSET_DIRECTORY = os.path.join(os.path.dirname(__file__), "../../assets/")
 
+ASSET_DIRECTORY = "/assets"
+
 def metadata_types(directory=ASSET_DIRECTORY):
     for root, dirs, files in os.walk(directory):
+        print("metadata_types inspecting directory {}/".format(root))
         if 'metadata.json' in files:
+            print("Found metadata.json inside {}/".format(root))
             yield os.path.basename(root)
 
 actorAttributeTypesDirectories = list(metadata_types())
+
+print("Loaded actorAttributeTypesDirectories: {}".format(actorAttributeTypesDirectories))
 
 
 def load_metadata(directory=ASSET_DIRECTORY, serve_at="/assets/"):
     actorAttributes = {}
 
     for root, dirs, files in os.walk(directory):
+        print("load_metadata inspecting directory {}/".format(root))
         if 'metadata.json' in files:
+            print("Found metadata.json inside {}/".format(root))
             typeDirectory = os.path.basename(root)
             with open(os.path.join(root, 'metadata.json')) as json_data:
                 d = json.load(json_data)
+                print("Loaded JSON:")
+                print(d)
 
                 # get the list of assets
                 assets = d['files']
