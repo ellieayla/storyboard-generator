@@ -11,7 +11,7 @@ import { StoryboardApi } from './api/storyboard.api';
 import { ROUTING } from './app.routing';
 import { HomeComponent } from './home/home.component';
 import { DocumentationComponent } from './documentation/documentation';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { CharacteristicsApi } from './api/characteristics.api';
 
 @NgModule({
@@ -27,7 +27,7 @@ import { CharacteristicsApi } from './api/characteristics.api';
   imports: [
     BrowserModule,
     HttpModule,
-    FormsModule,
+    ReactiveFormsModule,
     ClarityModule.forRoot(),
     ROUTING
   ],
