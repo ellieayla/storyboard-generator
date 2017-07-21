@@ -96,15 +96,15 @@ def renderPanel(panel):
 
     # Actors
     actors = []
-    for actor in panel.children(RenderedActor):
-        actors.append(renderActor(actor))
+    for i, actor in enumerate(panel.children(RenderedActor)):
+        actors.append(renderActor(actor, i))
     response['layer']['children'] = actors
 
     return response
 
 
-def renderActor(actor):
-    print('actor', actor)
+def renderActor(actor, i=0):
+    print('actor', i, actor)
 
     # Build a stock actor
     actorBody = {
@@ -155,7 +155,7 @@ def renderActor(actor):
     for accessory in actorBody['accessories']:
         children.append({ 'url': accessory['url']})
 
-    # TODO: Speech
+    # add the speech
     words = actor.children(Words)
     if words is not None:
         for text in words:
@@ -164,9 +164,10 @@ def renderActor(actor):
                 'type': text._kind
             })
 
-    # TODO: position information?
-
     response['children'] = children
+
+    # TODO: position information?
+    response['position'] = i
 
     return response
 
