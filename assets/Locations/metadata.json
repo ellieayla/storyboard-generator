@@ -1,158 +1,158 @@
 {
   "files": [
     {
-      "url": “city.png",
-      "type": “location”,
+      "url": "city.png",
+      "type": "location",
       "characteristics": [
-        “city”,
-        “skyline”,
-        “away”,
-        “travel”
+        "city",
+        "skyline",
+        "away",
+        "travel"
       ]
     },
     {
-      "url": “company.png",
-      "type": “location”,
+      "url": "company.png",
+      "type": "location",
       "characteristics": [
-        “company”,
-        “work”,
-        “outside”,
-        “coming”,
-        “leaving”,
-        “arrive”
+        "company",
+        "work",
+        "outside",
+        "coming",
+        "leaving",
+        "arrive"
       ]
-    }
+    },
     {
-      "url": “computer-conversation.png",
-      "type": “location”,
+      "url": "computer-conversation.png",
+      "type": "location",
       "characteristics": [
-        “conversation”,
-        “split”,
-        “two”,
-        “chat”,
-        “computer”,
-        “email”
+        "conversation",
+        "split",
+        "two",
+        "chat",
+        "computer",
+        "email"
       ]
-    }
+    },
     {
-      "url": “computer-diagonal.png",
-      "type": “location”,
+      "url": "computer-diagonal.png",
+      "type": "location",
       "characteristics": [
-        “computer”,
-        “coffee”,
-        “screen”,
-        “look”,
-        “desk”,
-        “app”
+        "computer",
+        "coffee",
+        "screen",
+        "look",
+        "desk",
+        "app"
       ]
-    }
+    },
     {
-      "url": “couch.png",
-      "type": “location”,
+      "url": "couch.png",
+      "type": "location",
       "characteristics": [
-        “home”,
-        “couch”,
-        “plant”,
-        “house”,
-        “break”,
-        “rest”
+        "home",
+        "couch",
+        "plant",
+        "house",
+        "break",
+        "rest"
       ]
-    }
+    },
     {
-      "url": “datacenter.png",
-      "type": “location”,
+      "url": "datacenter.png",
+      "type": "location",
       "characteristics": [
-        “datacenter”,
-        “server”,
-        “rack”,
-        “connect”,
-        “find”
+        "datacenter",
+        "server",
+        "rack",
+        "connect",
+        "find"
       ]
-    }
+    },
     {
-      "url": “default.png",
-      "type": “location”,
+      "url": "default.png",
+      "type": "location",
       "characteristics": [
-        “default”,
-        “white”,
-        “wall”,
-        “blank”
+        "default",
+        "white",
+        "wall",
+        "blank"
       ]
-    }
+    },
     {
-      "url": “introduction.png",
-      "type": “location”,
+      "url": "introduction.png",
+      "type": "location",
       "characteristics": [
-        “intro”,
-        “arrow”
+        "intro",
+        "arrow"
       ]
-    }
+    },
     {
-      "url": “meetingroom.png",
-      "type": “location”,
+      "url": "meetingroom.png",
+      "type": "location",
       "characteristics": [
-        “meet”,
-        “present”,
-        “room”,
-        “project”,
-        “group”,
-        “report”
+        "meet",
+        "present",
+        "room",
+        "project",
+        "group",
+        "report"
       ]
-    } 
+    }, 
     {
-      "url": “office.png",
-      "type": “location”,
+      "url": "office.png",
+      "type": "location",
       "characteristics": [
-        “office”,
-        “work”,
-        “team”,
-        “desk”,
-        “chair”,
-        “day”
+        "office",
+        "work",
+        "team",
+        "desk",
+        "chair",
+        "day"
       ]
-    } 
+    },
     {
-      "url": “phone-conversation.png",
-      "type": “location”,
+      "url": "phone-conversation.png",
+      "type": "location",
       "characteristics": [
-        “conversation”,
-        “phone”,
-        “speak”,
-        “talk”,
-        “discuss”
+        "conversation",
+        "phone",
+        "speak",
+        "talk",
+        "discuss"
       ]
-    } 
+    },
     {
-      "url": “team.png",
-      "type": “location”,
+      "url": "team.png",
+      "type": "location",
       "characteristics": [
-        “people”,
-        “team”,
-        “group”,
-        “crowd”
+        "people",
+        "team",
+        "group",
+        "crowd"
       ]
-    }
+    },
     {
-      "url": “watercooler.png",
-      "type": “location”,
+      "url": "watercooler.png",
+      "type": "location",
       "characteristics": [
-        “conversation”,
-        “water”,
-        “break”,
-        “chat”,
-        “discuss”,
-        “hear”
+        "conversation",
+        "water",
+        "break",
+        "chat",
+        "discuss",
+        "hear"
       ]
-    } 
+    },
     {
-      "url": “world.png",
-      "type": “location”,
+      "url": "world.png",
+      "type": "location",
       "characteristics": [
-        “locate”,
-        “far”,
-        “world”,
-        “globe”,
-        “across”
+        "locate",
+        "far",
+        "world",
+        "globe",
+        "across"
       ]
     } 
   ]

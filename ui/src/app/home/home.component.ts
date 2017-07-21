@@ -35,11 +35,6 @@ export class HomeComponent implements OnDestroy {
         console.log('-- story:', this.story);
       }
     });
-
-//     this.story = `
-// #Title
-// Richard:words`;
-
   }
 
   /** renders the current story into a storyboard */
@@ -69,7 +64,7 @@ export class HomeComponent implements OnDestroy {
       console.log('undef story');
       return;
     }
-    console.log('set story:', story);
+    // console.log('set story:', story);
     this._story = story;
 
     // Render the updated story

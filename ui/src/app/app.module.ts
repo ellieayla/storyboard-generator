@@ -12,6 +12,7 @@ import { ROUTING } from './app.routing';
 import { HomeComponent } from './home/home.component';
 import { DocumentationComponent } from './documentation/documentation';
 import { FormsModule } from '@angular/forms';
+import { CharacteristicsApi } from './api/characteristics.api';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,8 @@ import { FormsModule } from '@angular/forms';
     ROUTING
   ],
   providers: [
-    StoryboardApi
+    StoryboardApi,
+    CharacteristicsApi
   ],
   bootstrap: [AppComponent]
 })

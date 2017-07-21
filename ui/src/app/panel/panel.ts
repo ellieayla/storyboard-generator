@@ -147,14 +147,14 @@ export class PanelComponent implements OnChanges, AfterViewInit {
   }
 
   private createImage(w: number, h: number) {
-    console.log('creating temp canvas');
+    // console.log('creating temp canvas');
     const image = document.createElement('canvas');
-    console.log(image);
+    // console.log(image);
     image.width = w;
-    console.log(image.width);
+    // console.log(image.width);
     image.height = h;
-    console.log(image.height);
-    console.log(image.getContext('2d'));
+    // console.log(image.height);
+    // console.log(image.getContext('2d'));
     // image.ctx = image.getContext("2d");
     return image;
   }
@@ -166,8 +166,8 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     const ctx = this.context;
     const workCtx = this.createImage(cw, ch);
     const wctx = workCtx.getContext('2d');
-    console.log('Got wctx');
-    console.log(wctx);
+    // console.log('Got wctx');
+    // console.log(wctx);
     wctx.globalCompositeOperation = 'source-over';
     wctx.clearRect(0, 0, workCtx.width, workCtx.height);
 
@@ -194,7 +194,7 @@ export class PanelComponent implements OnChanges, AfterViewInit {
         wctx.globalCompositeOperation = 'destination-out';
     }
     this.fillBubble(wctx, width, height, tailWidth, orientation);
-    console.log(workCtx);
+    // console.log(workCtx);
     ctx.drawImage(workCtx, 0, 0);
   }
 
@@ -236,7 +236,7 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     let textOffset = 0;
 
     const bubbleSize = this.calculateBubbleSize(text, maxWidth, lineHeight, textMargin.left, textMargin.top);
-    console.log(bubbleSize);
+    // console.log(bubbleSize);
     if (orientation === 'left') {
       textOffset = tailWidth;
     }
@@ -257,7 +257,7 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     ctx.fillStyle = '#000';
     this.wrapText(text, textMargin.left + textOffset, textMargin.top, maxWidth - (2 * textMargin.left), lineHeight);
 
-    console.log('renderSpeech:', text);
+    // console.log('renderSpeech:', text);
   }
 
   /**
