@@ -96,4 +96,14 @@ export class HomeComponent implements OnDestroy {
     document.getElementById('home').className = x;
   }
 
+  public toggleInstructions() {
+    let y = document.getElementById('editor').className;
+    if (y !== 'max') {
+      y = 'max';
+    } else {
+      y = '';
+    }
+    document.getElementById('editor').className = y;
+  }
+
 }
