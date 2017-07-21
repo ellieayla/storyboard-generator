@@ -1,12 +1,11 @@
-<clr-tabs (clrTabsCurrentTabLinkChanged)="onTabSelected($event)" 
-          (clrTabsCurrentTabIndexChanged)="onTabIndexChanged($event)" (clrTabsCurrentTabContentChanged)="onTabContentActivated($event)">
+<clr-tabs>
   
-  <clr-tab-link [clrTabLinkId]="'link1'"
+  <clr-tab-link clrTabLinkId="link1"
                 [clrTabLinkActive]="true">Welcome</clr-tab-link>
   <clr-tab-link>Example Scripts</clr-tab-link>
   <clr-tab-link>Characteristics</clr-tab-link>
 
-  <clr-tab-content [clrTabContentId]="'content1'" 
+  <clr-tab-content clrTabContentId="content1" 
                    [clrTabContentActive]="true">
     <h4>Welcome to the Storyboard Generator!</h4>
     <p>Feel free to write your story as simply as you like.</p>

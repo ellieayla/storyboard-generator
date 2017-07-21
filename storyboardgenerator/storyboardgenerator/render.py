@@ -103,20 +103,14 @@ def renderPanel(panel):
             response['layer']['url'] = assets[0]['url']
             response['layer']['type'] = assets[0]['type']
 
-
-    #response['layer']['url'] = '/assets/ComputerScreenFront.png'
+    # Narration
+    if panel.narration is not None:
+        response['caption'] = panel.narration._data
 
     # Actors
     actors = []
     for i, actor in enumerate(panel.children(RenderedActor)):
-        if actor.name != 'Narrator':
-            actors.extend(renderActor(actor, i))
-        else:
-            words = actor.children(Words)
-            if words is not None:
-                for text in words:
-                    response['caption'] = text._data
-
+        actors.extend(renderActor(actor, i))
     response['layer']['children'] = actors
 
     return response

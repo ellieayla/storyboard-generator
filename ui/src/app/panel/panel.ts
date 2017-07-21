@@ -24,7 +24,8 @@ const DEFAULT_OFFSET: Offset = { x: 0, y: 0 };
 const BACKGROUND_OFFSET: Offset = { x: 0, y: 0 };
 const BACKGROUND_DIMESIONS: Dimensions = { width: 600, height: 400 };
 
-const DEFAULT_TEXT_DIMENSIONS: Dimensions = { width: 300, height: 400 };
+const DEFAULT_TEXT_DIMENSIONS: Dimensions = { width: 270, height: 400 };
+const TEXT_Y_OFFSET = 10;
 
 // Mapping of positions to offsets
 const offsets: Map<Position, Offset> = new Map<Position, Offset>();
@@ -225,7 +226,9 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     const x = offset.x;
     const y = offset.y;
     const maxWidth = dimensions.width;
-    ctx.font = '16pt Calibri';
+    ctx.font = '16pt ShadowsIntoLight';
+      // this.context.font = '12px ShadowsIntoLight';
+
     ctx.fillStyle = '#fff';
     ctx.translate(x, y);
     const textMargin = {
@@ -316,7 +319,10 @@ export class PanelComponent implements OnChanges, AfterViewInit {
     if (layer.text) {
       layerPromises.push(Promise.resolve({
         text: layer.text,
-        offset: computedOffset,
+        offset: {
+          x: computedOffset.x,
+          y: computedOffset.y + TEXT_Y_OFFSET
+        },
         dimensions: DEFAULT_TEXT_DIMENSIONS
       }));
     }

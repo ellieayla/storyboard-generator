@@ -27,8 +27,6 @@ export class DocumentationComponent {
       this.heads = this.extractTypes('head');
 
       console.log(this.locations);
-
- 
     });
   }
 
