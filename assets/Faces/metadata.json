@@ -38,6 +38,16 @@
       ]
     },
     {
+      "url": "face-heart.png",
+      "type":face",
+      "characteristics": [
+	"love",
+	"heart",
+	"like",
+	"infatuate"
+      ]
+    },
+    {
       "url": "face-neutral.png",
       "type": "face",
       "characteristics": [

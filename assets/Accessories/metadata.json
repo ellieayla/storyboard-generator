@@ -33,6 +33,45 @@
       ]
     },
     {
+      "url": "glasses-round.png",
+      "type": "glasses",
+      "characteristics": [
+        "round glasses",
+	"harry potter"
+      ]
+    },
+    {
+      "url": "glasses-square.png",
+      "type": "glasses",
+      "characteristics": [
+        "square glasses",
+	"hipster"
+      ]
+    },
+    {
+      "url": "glasses-sun.png",
+      "type": "glasses",
+      "characteristics": [
+        "sunglasses",
+	"cool",
+	"shades"
+      ]
+    },
+    {
+      "url": "glasses-thin.png",
+      "type": "glasses",
+      "characteristics": [
+        "thin glasses"
+      ]
+    },
+    {
+      "url": "headset.png",
+      "type": "headwear",
+      "characteristics": [
+        "headset"
+      ]
+    },
+    {
       "url": "mustache-scruffy.png",
       "type": "mustache",
       "characteristics": [
