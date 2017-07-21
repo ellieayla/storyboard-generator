@@ -45,7 +45,7 @@ Narrator -> Jaime: Jaime is the application owner  (renders inside)
 
 def test_find_assets():
     t = list(metadata_types())
-    assert len(t) == 5
+    assert 4 < len(t) < 8
 
 
 def test_load_assets():
