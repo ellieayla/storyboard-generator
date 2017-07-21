@@ -1,3 +1,7 @@
+<div class="storyboar-controls">
+	<button class="btn btn-primary" (click)="vmURLrender()">VMurl</button>
+	<input readonly  #myVMurl (click)="myVMurl.select()" value={{urlTree}}>
+</div>
 <app-storyboard [storyboard]="storyboard"></app-storyboard>
 <div class="editor">
   <app-writer [(story)]="story"></app-writer>

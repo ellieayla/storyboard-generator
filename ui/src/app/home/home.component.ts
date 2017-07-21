@@ -75,4 +75,12 @@ Narrator: Mark is very confused`;
     });
   }
 
+  // //Get VMurl
+  // public vmURLrender() {
+  //   const urlTree = 'http://url.vmware.com/?url='+ this.router.createUrlTree(["."], { relativeTo: this.activeRoute }).toString();
+  //   console.log(urlTree);
+  //   // return urlTree;
+  // }
+
+
 }
