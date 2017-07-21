@@ -4,38 +4,39 @@
       "url": "bow-blue.png",
       "type": "bow",
       "characteristics": [
-        "blue",
-        "light blue"
+        "blue bow",
+        "light blue",
+	"bow"
       ]
     },
     {
       "url": "bow-red.png",
       "type": "bow",
       "characteristics": [
-        "red"
+        "red",
+	"red bow"
       ]
     },
     {
       "url": "bow-yellow.png",
       "type": "bow",
       "characteristics": [
-        "yellow",
+        "yellow bow",
         "cute"
       ]
     },
     {
       "url": "glasses.png",
-      "type": "bow",
+      "type": "glasses",
       "characteristics": [
-        "red",
-        "cute"
+        "glasses"
       ]
     },
     {
       "url": "mustache-scruffy.png",
       "type": "mustache",
       "characteristics": [
-        "mustache",
+        "scruffy mustache",
         "scruffy",
         "scraggly"
       ]
@@ -44,8 +45,9 @@
       "url": "mustache-straight.png",
       "type": "mustache",
       "characteristics": [
-        "mustache",
+        "straight mustache",
         "old-timey",
+	"mustache",
         "thin",
         "straight"
       ]
@@ -56,6 +58,7 @@
       "characteristics": [
         "tie",
         "black",
+	"black tie",
         "serious",
         "business"
       ]
@@ -64,10 +67,8 @@
       "url": "tie-blue.png",
       "type": "tie",
       "characteristics": [
-        "tie",
-        "blue",
+        "blue tie",
         "dark blue",
-        "light blue",
         "purple",
         "nice"
       ]
@@ -76,8 +77,7 @@
       "url": "tie-yellow.png",
       "type": "tie",
       "characteristics": [
-        "tie",
-        "yellow",
+        "yellow tie",
         "fun",
         "silly"
       ]
