@@ -39,8 +39,7 @@ Jaime -> Ethan: (phone) It's ok to power off the VM.
 Ethan: That was easy  (thought bubble)
 Ethan -> Ethan:  What was I thinking?   (speech bubble)
 
-Narrator: Jaime tells Ethan the issue  (renders outside)
-Narrator -> Jaime: Jaime is the application owner  (renders inside)
+Narrator: Jaime tells Ethan the issue
 """
 
 def test_find_assets():
@@ -59,3 +58,14 @@ def test_render_a_story():
     comicstrip = scene.to_ComicStrip()
     rendered_json = renderComicStrip(comicstrip)
     assert 'assets/Heads/head-pale.png' in rendered_json
+
+
+def test_narration():
+
+    story = list(parse(STORY))
+    scene = SceneMachine(story)
+    comicstrip = scene.to_ComicStrip()
+
+    assert str(comicstrip[-1].narration) == "Jaime tells Ethan the issue"
+
+    rendered_json = renderComicStrip(comicstrip)

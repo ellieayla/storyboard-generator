@@ -137,6 +137,17 @@ class SceneMachine(object):
                 current_panel.props = sticky_location.properties.copy()
                 continue
 
+            # Narration for this panel
+            if type(e) == LineOfAction and e.name == "Narrator":
+                # Are they talking? Include their words
+                if e.speech:
+                    words = Words(value=e.speech)
+                    if not e.target:
+                        words._kind = "thought"
+                    current_panel.narration = words
+
+                continue
+
             # An Action is happening. We need to add the speaker to this Panel.
             if type(e) == LineOfAction:
                 actorname = e.name
