@@ -7,7 +7,8 @@ ADD ui /ui
 
 WORKDIR /ui
 
-RUN yarn
+#ADD docker-npm-proxy /ui/.npmrc
+RUN yarn --verbose
 RUN yarn build
 
 RUN find /ui/dist
@@ -34,6 +35,7 @@ COPY assets /assets
 COPY --from=0 /ui/dist /ui
 COPY --from=1 /storyboardpackage/dist/storyboardgenerator-*.tar.gz /storyboardgenerator.tar.gz
 
+RUN pip install Flask==0.12.2
 RUN pip install /storyboardgenerator.tar.gz
 
 ENV FLASK_APP=/flaskserver/app.py
