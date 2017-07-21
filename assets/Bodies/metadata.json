@@ -24,7 +24,6 @@
       "characteristics": [
         "purple",
         "plum",
-        "pink",
         "lavender"
       ]
     },
@@ -42,7 +41,40 @@
       "characteristics": [
         "blue",
         "dark blue",
+        "navy"
         "violet"
+      ]
+    },
+    {
+      "url": "body-black.png",
+      "type": "body",
+      "characteristics": [
+        "black",
+        "dark"
+      ]
+    },
+    {
+      "url": "body-gray.png",
+      "type": "body",
+      "characteristics": [
+        "gray",
+        "grey"
+      ]
+    },
+    {
+      "url": "body-pink.png",
+      "type": "body",
+      "characteristics": [
+        "pink",
+        "rose"
+      ]
+    },
+    {
+      "url": "body-white.png",
+      "type": "body",
+      "characteristics": [
+        "white",
+        "beige"
       ]
     }
   ]

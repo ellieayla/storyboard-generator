@@ -15,48 +15,39 @@
       "type": "location",
       "characteristics": [
         "company",
-        "work",
-        "outside",
-        "coming",
-        "leaving",
-        "arrive"
+        "building",
+        "outside"
       ]
     },
     {
       "url": "computer-conversation.png",
       "type": "location",
       "characteristics": [
-        "conversation",
-        "split",
-        "two",
-        "chat",
-        "computer",
-        "email"
+        "computer conversation",
+        "im",
+        "email",
+        "slack"
       ]
     },
     {
       "url": "computer-default.png",
       "type": "location",
       "characteristics": [
-	"computer",
-	"screen",
-	"office",
-	"desk",
-	"default",
-	"show",
-	"explain",
-	"demo"
+        "computer default",
+        "computer",
+        "screen",
+        "desk",
+        "office"
       ]
     },
     {
       "url": "computer-diagonal.png",
       "type": "location",
       "characteristics": [
-        "computer",
+        "computer diag",
+        "screen diag",
+        "desk diag",
         "coffee",
-        "screen",
-        "look",
-        "desk",
         "app"
       ]
     },
@@ -64,12 +55,10 @@
       "url": "couch.png",
       "type": "location",
       "characteristics": [
-        "home",
         "couch",
+        "home",
         "plant",
-        "house",
-        "break",
-        "rest"
+        "house"
       ]
     },
     {
@@ -79,8 +68,7 @@
         "datacenter",
         "server",
         "rack",
-        "connect",
-        "find"
+        "hardware"
       ]
     },
     {
@@ -97,19 +85,24 @@
       "url": "introduction.png",
       "type": "location",
       "characteristics": [
+        "introduction",
         "intro",
-        "arrow"
+        "arrow",
+        "sign"
       ]
     },
     {
       "url": "meetingroom.png",
       "type": "location",
       "characteristics": [
+        "meetingroom",
+        "meeting room",
         "meet",
+        "meeting",
+        "conference",
         "present",
         "room",
         "project",
-        "group",
         "report"
       ]
     }, 
@@ -119,29 +112,23 @@
       "characteristics": [
         "office",
         "work",
-        "team",
-        "desk",
-        "chair",
-        "day"
+        "chair"
       ]
     },
     {
       "url": "phone-conversation.png",
       "type": "location",
       "characteristics": [
-        "conversation",
-        "phone",
-        "speak",
-        "talk",
-        "discuss"
+        "phone conversation",
+        "phone"
       ]
     },
     {
       "url": "team.png",
       "type": "location",
       "characteristics": [
-        "people",
         "team",
+        "people",
         "group",
         "crowd"
       ]
@@ -150,23 +137,21 @@
       "url": "watercooler.png",
       "type": "location",
       "characteristics": [
-        "conversation",
+        "watercooler",
         "water",
-        "break",
-        "chat",
-        "discuss",
-        "hear"
+        "cooler",
+        "conversation",
+        "break"
       ]
     },
     {
       "url": "world.png",
       "type": "location",
       "characteristics": [
-        "locate",
-        "far",
         "world",
         "globe",
-        "across"
+        "locate",
+        "far"
       ]
     } 
   ]
