@@ -114,7 +114,12 @@ def renderActor(actor, i=0):
         'arms': getCharacteristic('default', 'arms')[0],
         'accessories': []
     }
-    print('stock actor:', actorBody)
+
+    def actorContainsAccessoryType(type):
+        for asset in actorBody['accessories']:
+            if asset['type'] == type:
+                return True
+        return False
 
     # Mutate the stock actor based on 'props'
     for prop in actor.props:
@@ -134,7 +139,8 @@ def renderActor(actor, i=0):
                 elif t == 'arms':
                     actorBody['arms'] = asset
                 else:
-                    actorBody['accessories'].append(asset)
+                    if not actorContainsAccessoryType(asset['type']):
+                        actorBody['accessories'].append(asset)
 
     print('final actor:', actorBody);
 
