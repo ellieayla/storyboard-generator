@@ -114,4 +114,4 @@ def test_story_txt_to_Scene():
     print(str(scene))
     assert 'Jamie' in str(scene)
 
-    assert scene.title == "Title"
+    assert scene.name == "Title"

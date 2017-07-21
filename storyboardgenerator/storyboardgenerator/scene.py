@@ -123,7 +123,8 @@ class SceneMachine(object):
             new_prop_bag = parse_paranthetical(e.parenthetical)
 
             if type(e) == LineOfTitle:
-                comicstrip.title = e.name
+                comicstrip.name = e.name
+                continue
 
             # The Location changed. We need a new panel. Seal off this one, and start a new one.
             if type(e) == LineOfLocation:
