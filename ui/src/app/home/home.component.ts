@@ -61,13 +61,13 @@ export class HomeComponent implements OnDestroy {
 
   public set story(story: string) {
     if (!story) {
-      console.log('undef story');
-      return;
+      // No story to create
+      this._story = '';
+    } else {
+      // Render the updated story
+      this._story = story;
     }
-    // console.log('set story:', story);
-    this._story = story;
 
-    // Render the updated story
     this.renderStory();
 
     // Update router state with new story
