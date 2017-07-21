@@ -80,6 +80,7 @@ def test_action_pattern(victim, name, properties, words):
 
     assert properties == props
 
+
 @pytest.mark.parametrize("victim,name", [
     ("# Title", "Title"),
 ])

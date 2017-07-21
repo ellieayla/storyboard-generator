@@ -30,13 +30,16 @@ export class HomeComponent implements OnDestroy {
     // Load the query params and update the story if it's been passed in
     this.paramsSubscription = this.activeRoute.queryParams.subscribe(params => {
       if (params.story) {
-        this.story = params.story;
+        console.log('params load:', params.story);
+        this.story = atob(params.story);
+        console.log('-- story:', this.story);
       }
     });
 
-    this.story = `ROOM A (computer)
-Mark: (confused)
-Narrator: Mark is very confused`;
+//     this.story = `
+// #Title
+// Richard:words`;
+
   }
 
   /** renders the current story into a storyboard */
@@ -62,6 +65,11 @@ Narrator: Mark is very confused`;
   }
 
   public set story(story: string) {
+    if (!story) {
+      console.log('undef story');
+      return;
+    }
+    console.log('set story:', story);
     this._story = story;
 
     // Render the updated story
@@ -70,9 +78,21 @@ Narrator: Mark is very confused`;
     // Update router state with new story
     this.router.navigate([''], {
       relativeTo: this.activeRoute,
-      queryParams: { story },
+      queryParams: { story: btoa(story) },
       replaceUrl: true
     });
   }
+
+  /** Generates a tinyurl for the current state of the storyboard */
+  public generateTinyUrl() {
+    const thisUrl = window.location;
+    console.log('thisUrl:', thisUrl);
+    const tinyUrl = `http://url.vmware.com/?url=${thisUrl}`;
+    console.log('tinyUrl:', tinyUrl);
+
+    window.open(tinyUrl, '_blank');
+    // return urlTree;
+  }
+
 
 }
