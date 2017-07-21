@@ -2,6 +2,7 @@
 from .parser import parse
 from .scene import SceneMachine
 from .render import renderComicStrip
+from .render import actorAttributes
 
 
 def everything(story_text):

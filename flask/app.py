@@ -1,7 +1,7 @@
 
-from storyboardgenerator import everything
+from storyboardgenerator import everything, actorAttributes
 
-from flask import Flask, send_from_directory, request, safe_join
+from flask import Flask, send_from_directory, request, safe_join, jsonify
 import os.path
 
 app = Flask(__name__)
@@ -26,6 +26,9 @@ def render():
     )
     return response
 
+@app.route('/assets')
+def metadata():
+    return jsonify(actorAttributes)
 
 @app.route('/assets/<path:filename>')
 def asset(filename):
