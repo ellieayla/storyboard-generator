@@ -59,8 +59,6 @@ class RenderedActor(Entity):
     _cost = 1
 
 
-
-
 class Words(Entity):
     _data = ""
 
@@ -71,6 +69,9 @@ class Words(Entity):
 
     def __repr__(self):
         return "{cls}(kind={x._kind!r}, value={x._data!r})".format(cls=self.__class__.__name__, x=self)
+
+    def __str__(self):
+        return self._data
 
     @property
     def _cost(self):
@@ -93,3 +94,4 @@ class Panel(Entity):
         RenderedActor: 2,
         Words: 85
     }
+    narration = None

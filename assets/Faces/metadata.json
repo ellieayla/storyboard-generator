@@ -39,7 +39,7 @@
     },
     {
       "url": "face-heart.png",
-      "type":face",
+      "type":"face",
       "characteristics": [
 	"love",
 	"heart",
