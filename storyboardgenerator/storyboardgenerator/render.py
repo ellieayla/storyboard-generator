@@ -52,14 +52,17 @@ def load_metadata(directory=ASSET_DIRECTORY, serve_at="/assets/"):
 actorAttributes = load_metadata()
 
 
-def getCharacteristic(characteristic, type=None):
+def getCharacteristic(characteristic, type=None, invert=False):
     if characteristic not in actorAttributes:
         return None
 
     assets = actorAttributes[characteristic]
 
     if type is not None:
-        assets = [asset for asset in assets if asset['type'] == type]
+        if invert:
+            assets = [asset for asset in assets if asset['type'] != type]
+        else:
+            assets = [asset for asset in assets if asset['type'] == type]
 
     return assets
 
@@ -96,7 +99,7 @@ def renderPanel(panel):
         print('prop:', prop)
         assets = getCharacteristic(prop, 'location')
         print('assets:', assets)
-        if assets.__len__() > 0:
+        if assets is not None and assets.__len__() > 0:
             response['layer']['url'] = assets[0]['url']
             response['layer']['type'] = assets[0]['type']
 
@@ -140,7 +143,7 @@ def renderActor(actor, i=0):
     # Mutate the stock actor based on 'props'
     for prop in actor.props:
         print('prop:', prop)
-        assets = getCharacteristic(prop)
+        assets = getCharacteristic(prop, 'location', True)
         print('assets:', assets)
         if assets is not None:
             # TODO: Better strategy for picking which asset to use for each type
