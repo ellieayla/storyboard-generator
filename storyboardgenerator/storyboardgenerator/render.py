@@ -92,7 +92,16 @@ def renderPanel(panel):
     }
 
     # Background / Location
-    response['layer']['url'] = '/assets/ComputerScreenFront.png'
+    for prop in panel.props:
+        print('prop:', prop)
+        assets = getCharacteristic(prop, 'location')
+        print('******** assets:', assets)
+        if assets.__len__() > 0:
+            response['layer']['url'] = assets[0]['url']
+            response['layer']['type'] = assets[0]['type']
+
+
+    #response['layer']['url'] = '/assets/ComputerScreenFront.png'
 
     # Actors
     actors = []

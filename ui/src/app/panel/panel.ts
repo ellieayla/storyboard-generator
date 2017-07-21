@@ -349,7 +349,7 @@ export class PanelComponent implements OnChanges, AfterViewInit {
         dimensions = dimensions || { width: image.width, height: image.height };
 
         // TODO: HACK FOR BACKGROUND IMAGES
-        if (dimensions.width === 1200) {
+        if (dimensions.width === 900 || dimensions.width === 901) {
           dimensions = BACKGROUND_DIMESIONS;
         }
 
