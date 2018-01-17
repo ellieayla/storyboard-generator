@@ -23,7 +23,7 @@ export class AppComponent {
 
   /** Generates a tinyurl for the current state of the storyboard */
   public generateTinyUrl() {
-    const tinyUrl = `http://url.vmware.com/?url=${window.location}`;
+    const tinyUrl = `https://tinyurl.com/create.php?url=${window.location}`;
     window.open(tinyUrl, '_blank');
   }
 }
