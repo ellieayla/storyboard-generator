@@ -1,3 +1,6 @@
+// Copyright © 2017-2018 VMware, Inc. All Rights Reserved.
+// SPDX-License-Identifier: BSD-2-Clause
+
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 

@@ -1,3 +1,6 @@
+// Copyright © 2017-2018 VMware, Inc. All Rights Reserved.
+// SPDX-License-Identifier: BSD-2-Clause
+
 :host {
   display: flex;
   flex: 1;
@@ -14,12 +17,12 @@
 .inst-toggle {
   display: flex;
   flex: 0 0 18px;
-  
+
   span {
     display: block;
     flex: 1;
   }
-  
+
   .toggle {
     border-width: 6px;
     border-style: solid;
@@ -42,7 +45,7 @@ app-storyboard {
 .preview-toggle {
   cursor: row-resize;
   flex-direction: row;
-  
+
   .toggle {
     border-color: #565656 transparent transparent transparent;
     margin-top: 6px;
@@ -62,12 +65,12 @@ app-writer {
 .inst-toggle {
   cursor: col-resize;
   flex-direction: column; 
-  
+
   span {
     display: block;
     flex: 1;
   }
-  
+
   .toggle {
     border-color: transparent transparent transparent #565656;
     margin-left: 6px;
@@ -85,12 +88,12 @@ app-instructions {
     border-color: transparent transparent #565656 transparent;
     margin-top: 0;
   }
-  
+
   app-storyboard {
     flex: 1;
     margin-bottom: 0;
   }
-  
+
   #editor {
     display: none;
   }
@@ -101,7 +104,7 @@ app-instructions {
     border-color: transparent #565656 transparent transparent;
     margin-left: 0;
   }
-  
+
   app-instructions {
     display: none;
   }

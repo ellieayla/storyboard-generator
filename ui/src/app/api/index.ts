@@ -1,3 +1,5 @@
+// Copyright © 2017-2018 VMware, Inc. All Rights Reserved.
+// SPDX-License-Identifier: BSD-2-Clause
 
 // http://borathonawesomeness.labs.licf.vmware.com
 // http://storyboardgenerator-36823613.us-east-1.elb.amazonaws.com

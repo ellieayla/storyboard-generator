@@ -1,3 +1,5 @@
+// Copyright © 2017-2018 VMware, Inc. All Rights Reserved.
+// SPDX-License-Identifier: BSD-2-Clause
 
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';

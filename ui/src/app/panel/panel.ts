@@ -1,3 +1,6 @@
+// Copyright © 2017-2018 VMware, Inc. All Rights Reserved.
+// SPDX-License-Identifier: BSD-2-Clause
+
 import { Component, Input, OnChanges, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { StoryboardApi, Panel, Position, Layer } from '../api/storyboard.api';
 import { ASSET_SERVER_URL } from '../api/index';
