@@ -11,10 +11,6 @@
 
 docker build -t storyboardgenerator-repo .
 
-# Add an additional tag, and push to the remote repo
-docker tag storyboardgenerator-repo:latest 202148321131.dkr.ecr.us-east-1.amazonaws.com/storyboardgenerator-repo:latest
-docker push 202148321131.dkr.ecr.us-east-1.amazonaws.com/storyboardgenerator-repo:latest
-
 # Run locally
-#docker run -p 80:80 -t storyboardgenerator-repo
+docker run -p 80:80 -t storyboardgenerator-repo
 
